@@ -16,7 +16,7 @@ from .notify import NotifierWorker, NotifyConfigError, load_notifier
 from .rules import Alert, Rule, build_alert, load_rules, normalize_command
 from .store import AlertStore
 
-DEFAULT_RULES = Path(__file__).resolve().parents[2] / "rules" / "default_rules.yaml"
+DEFAULT_RULES = Path(__file__).resolve().parent / "data" / "default_rules.yaml"
 DEFAULT_DB = Path.home() / ".openclaw-guard" / "alerts.db"
 
 

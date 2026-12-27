@@ -18,6 +18,7 @@ from typing import Any, Mapping, Sequence
 
 import yaml
 
+from . import __version__
 from .rules import SEVERITIES, Alert
 
 _ENV_RE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
@@ -136,7 +137,7 @@ class WebhookChannel:
         ).encode("utf-8")
         headers = {
             "Content-Type": "application/json; charset=utf-8",
-            "User-Agent": "openclaw-guard/0.1",
+            "User-Agent": f"openclaw-guard/{__version__}",
             **self.headers,
         }
         request = urllib.request.Request(

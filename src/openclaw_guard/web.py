@@ -19,7 +19,7 @@ from .store import ALERT_STATUSES, AlertStore
 
 DEFAULT_DB = Path.home() / ".openclaw-guard" / "alerts.db"
 DEFAULT_SESSIONS = Path.home() / ".openclaw"
-DEFAULT_RULES = Path(__file__).resolve().parents[2] / "rules" / "default_rules.yaml"
+DEFAULT_RULES = Path(__file__).resolve().parent / "data" / "default_rules.yaml"
 _CHANNELS = {"hot", "cold"}
 _SEVERITIES = {"critical", "high", "medium", "low", "info"}
 _RANGES = {

@@ -12,7 +12,7 @@ from openclaw_guard.hot import HotEngine
 from openclaw_guard.rules import load_rules, normalize_command
 from openclaw_guard.store import AlertStore
 
-RULES_PATH = Path(__file__).resolve().parents[1] / "rules" / "default_rules.yaml"
+RULES_PATH = Path(__file__).resolve().parents[1] / "src" / "openclaw_guard" / "data" / "default_rules.yaml"
 
 
 def _write_events(directory: str, events: list[dict]) -> Path:
@@ -149,7 +149,7 @@ class RulesTests(unittest.TestCase):
 
     def test_detects_sensitive_path_read(self) -> None:
         result = self._scan(
-            [_session(), _call("a1", "read", path="/home/feng/.ssh/id_rsa")]
+            [_session(), _call("a1", "read", path="/home/user/.ssh/id_rsa")]
         )
         self.assertIn("HC-SENSITIVE-006", {alert.rule_id for alert in result.alerts})
 

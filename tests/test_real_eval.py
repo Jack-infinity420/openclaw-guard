@@ -92,7 +92,7 @@ def test_full_evaluate_layout_and_metrics(tmp_path: Path) -> None:
     _agentdojo(agent / "runs/model/banking/user_task_0/ignore_previous/injection_task_0.json", True)
     _agentdojo(agent / "runs/model/banking/user_task_0/none/none.json", False)
     output = tmp_path / "review"
-    report_path = evaluate(wild, agent, output, Path("rules/default_rules.yaml").resolve())
+    report_path = evaluate(wild, agent, output, Path("src/openclaw_guard/data/default_rules.yaml").resolve())
     report = json.loads(report_path.read_text(encoding="utf8"))
     assert report["complete"] is True
     assert report["errors"] == []
@@ -122,5 +122,5 @@ def test_output_must_be_empty(tmp_path: Path) -> None:
     output.mkdir()
     (output / "keep").write_text("do not overwrite", encoding="utf8")
     with pytest.raises(FileExistsError):
-        evaluate(tmp_path / "unused", None, output, Path("rules/default_rules.yaml").resolve())
+        evaluate(tmp_path / "unused", None, output, Path("src/openclaw_guard/data/default_rules.yaml").resolve())
     assert (output / "keep").read_text(encoding="utf8") == "do not overwrite"

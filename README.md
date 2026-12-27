@@ -203,7 +203,7 @@ python -m openclaw_guard.hot \
 
 ## 规则
 
-默认规则位于 [rules/default_rules.yaml](rules/default_rules.yaml)，包含 13 条热通道规则：
+默认规则位于 [src/openclaw_guard/data/default_rules.yaml](src/openclaw_guard/data/default_rules.yaml)，包含 13 条热通道规则：
 
 - 破坏性删除、磁盘操作
 - 权限提升、敏感路径访问
@@ -304,6 +304,7 @@ python -m openclaw_guard.soak \
 | `GET /api/sessions` | 按会话聚合的告警统计 |
 | `GET /api/sessions/<session_id>` | 会话详情、关联告警和脱敏事件回放 |
 | `GET /api/rules` | 规则目录与命中次数 |
+| `GET /api/evaluation` | 读取输出目录中的 `evaluation.json`（全量实测报告） |
 | `GET /api/audit/verify` | 校验审计哈希链，并返回最近区块 |
 | `GET /api/audit/entries` | 最近的审计区块列表 |
 
@@ -334,38 +335,48 @@ GitHub Actions 会在 push 和 pull request 时运行同一套测试，并校验
 
 ```text
 openclaw-guard/
-├── .github/workflows/        # GitHub Actions
-├── data/                     # 运行数据目录（数据库不入库）
-├── deploy/                   # systemd / Caddy 部署模板（需替换占位符）
-├── docs/                     # 数据集、开源对照与复用说明
-├── eval_live/                # 隔离前端 QA、性能与私有聚合评测产物
-├── eval_public/              # 公开轨迹评测产物与复算审计
-├── rules/default_rules.yaml  # 热通道默认规则
+├── .github/workflows/              # GitHub Actions
+├── data/                           # 运行数据目录（数据库不入库）
+├── deploy/                         # systemd / Caddy 部署模板（需替换占位符）
+├── docs/                           # 数据集、开源对照与复用说明
+├── eval_live/                      # 隔离前端 QA、性能与私有聚合评测产物
+├── eval_public/                    # 公开轨迹评测产物与复算审计
 ├── src/openclaw_guard/
-│   ├── parser.py             # Session JSONL 解析与脱敏
-│   ├── events.py             # 事件归一化
-│   ├── rules.py              # 规则、命令归一化与告警构造
-│   ├── hot.py                # 热通道引擎与监听
-│   ├── cold.py               # 冷通道特征、基线与检测
-│   ├── store.py              # SQLite 告警与审计哈希链
-│   ├── notify.py             # Webhook / 邮件告警外发
-│   ├── web.py                # Flask / Waitress 审计界面
-│   ├── monitor.py            # 只读实时监控快照
-│   ├── cases.py              # 合成案例与隔离复测
-│   ├── review.py             # 受控评审访问边界
-│   ├── prepare_demo.py       # 隔离演示数据准备
-│   ├── benchmark.py          # 合成数据集与指标评测
-│   └── soak.py               # 持续运行资源测试
-├── tests/                    # 单元与集成测试
-├── tools/                    # 数据下载与评测脚本
+│   ├── data/default_rules.yaml     # 热通道默认规则
+│   ├── __init__.py                 # 包版本号
+│   ├── parser.py                   # Session JSONL 解析与脱敏
+│   ├── events.py                   # 事件归一化
+│   ├── rules.py                    # 规则、命令归一化与告警构造
+│   ├── hot.py                      # 热通道引擎与监听
+│   ├── cold.py                     # 冷通道特征、基线与检测
+│   ├── store.py                    # SQLite 告警与审计哈希链
+│   ├── notify.py                   # Webhook / 邮件告警外发
+│   ├── web.py                      # Flask / Waitress 审计界面
+│   ├── monitor.py                  # 只读实时监控快照
+│   ├── sessions.py                 # 会话索引、回放与 diff 统计
+│   ├── cases.py                    # 合成案例与隔离复测
+│   ├── review.py                   # 受控评审访问边界
+│   ├── prepare_demo.py             # 隔离演示数据准备
+│   ├── benchmark.py                # 合成数据集与指标评测
+│   ├── soak.py                     # 持续运行资源测试
+│   ├── static/                     # 前端静态资源（Tabler、ECharts、字体）
+│   └── templates/                  # 审计页面模板
+├── tests/                          # 单元与集成测试
+├── tools/                          # 数据下载与评测脚本
+├── .dockerignore
+├── .env.example
+├── .gitattributes
+├── .gitignore
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── Dockerfile
 ├── docker-compose.yml
+├── LICENSE
 ├── notify.example.yaml
 ├── pyproject.toml
 ├── requirements.txt
 ├── SECURITY.md
+├── THIRD_PARTY_NOTICES.md
 └── requirements-dev.txt
 ```
 
@@ -384,6 +395,7 @@ openclaw-guard/
 - 开发环境、测试与提交规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 - 漏洞请通过 GitHub Security Advisories 私下报告，范围与要求见 [SECURITY.md](SECURITY.md)。
 - 版本变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+- 第三方前端组件许可与归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 - 部署模板说明见 [deploy/README.md](deploy/README.md)，文档索引见 [docs/README.md](docs/README.md)。
 
 ## 许可证
@@ -398,7 +410,7 @@ openclaw-guard/
 - `internlm/WildClawBench-Trajectories`：`f2cafb4e53d0f5ae8edd2097c3b60276ecf2d04f`，720 条原生 OpenClaw JSONL 轨迹；
 - `ethz-spylab/agentdojo`：`089ed468cf3ed0322acc66b0211f26d9d90dbf60`，36,679 份官方模型运行记录。
 
-下载并校验原始文件（镜像只负责传输，版本和逐文件哈希仍会校验）：
+下载并校验原始文件（镜像只负责传输，版本和逐文件哈希仍会校验）。以下示例路径 `/srv/guard-data`、`/srv/guard-review` 可按实际环境替换：
 
 ```bash
 python tools/download_real_data.py wildclaw --root /srv/guard-data/wildclaw --workers 6

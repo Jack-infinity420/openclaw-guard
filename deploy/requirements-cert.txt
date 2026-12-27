@@ -1,0 +1,4 @@
+# Dependencies for deploy/renew_ip.py (ACME IP-certificate renewal helper).
+acme>=2.0
+josepy>=1.13
+cryptography>=42

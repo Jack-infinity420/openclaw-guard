@@ -21,7 +21,7 @@ from openclaw_guard.notify import (
 from openclaw_guard.rules import Alert, load_rules
 from openclaw_guard.store import AlertStore
 
-RULES_PATH = Path(__file__).resolve().parents[1] / "rules" / "default_rules.yaml"
+RULES_PATH = Path(__file__).resolve().parents[1] / "src" / "openclaw_guard" / "data" / "default_rules.yaml"
 
 
 def _alert(

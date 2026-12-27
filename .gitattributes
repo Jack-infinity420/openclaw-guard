@@ -1,0 +1,2 @@
+# Keep text files normalized to LF in the repository and in working copies.
+* text=auto eol=lf

@@ -175,7 +175,7 @@ def run_soak(
             "id": session_id,
             "parentId": None,
             "timestamp": clock,
-            "cwd": "/home/feng/project",
+            "cwd": "/home/user/project",
             "version": "2026.4.2",
         }
         user_id = f"{session_id}-e0"

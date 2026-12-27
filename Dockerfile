@@ -14,7 +14,6 @@ RUN pip install --no-cache-dir -r /app/requirements.txt \
     && chown -R guard:guard /data
 
 COPY --chown=guard:guard src /app/src
-COPY --chown=guard:guard rules /app/rules
 
 USER guard
 

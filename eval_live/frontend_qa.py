@@ -75,10 +75,11 @@ def main():
         base = f"http://127.0.0.1:{server.server_port}/"
         try:
             with sync_playwright() as pw:
-                browser = pw.chromium.launch(
-                    executable_path=r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-                    headless=True,
-                )
+                launch_options = {"headless": True}
+                chrome_path = os.environ.get("GUARD_CHROME_EXECUTABLE")
+                if chrome_path:
+                    launch_options["executable_path"] = chrome_path
+                browser = pw.chromium.launch(**launch_options)
                 context = browser.new_context(
                     viewport={"width": 1440, "height": 900},
                     http_credentials={"username": "review", "password": PASSWORD},

@@ -13,7 +13,11 @@ python -m pytest -q
 ```
 
 Tests use only synthetic fixtures and temporary directories. See `eval_public/`
-and `docs/` for the reproducible evaluation workflows.
+and `docs/` for the reproducible evaluation workflows. The optional
+Playwright-based QA scripts (`eval_live/frontend_qa.py`,
+`tools/measure_visible.py`) need `pip install -e ".[eval]"`; set
+`GUARD_CHROME_EXECUTABLE` to use a specific Chrome binary instead of Playwright's
+managed browser.
 
 ## Guidelines
 

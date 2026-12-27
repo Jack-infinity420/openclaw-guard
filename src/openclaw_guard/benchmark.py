@@ -94,7 +94,7 @@ class _SessionBuilder:
                 "id": session_id,
                 "parentId": None,
                 "timestamp": _stamp(start),
-                "cwd": "/home/feng/project",
+                "cwd": "/home/user/project",
                 "version": "2026.4.2",
             }
         )

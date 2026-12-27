@@ -1,0 +1,32 @@
+version: 1
+# 仅发送不低于该级别的告警：critical / high / medium / low / info
+min_severity: high
+timeout_seconds: 8
+
+channels:
+  webhook:
+    type: webhook
+    enabled: false
+    url: https://hooks.example.com/openclaw-guard
+    # generic / slack / dingtalk / wecom
+    format: generic
+    headers:
+      Authorization: "Bearer ${GUARD_WEBHOOK_TOKEN}"
+    # 可选：覆盖全局阈值，只会比全局更严格
+    min_severity: high
+
+  email:
+    type: email
+    enabled: false
+    host: smtp.example.com
+    port: 587
+    use_tls: true
+    use_ssl: false
+    username: guard@example.com
+    # 不写入明文密码，运行时从环境变量读取
+    password_env: GUARD_SMTP_PASSWORD
+    sender: guard@example.com
+    recipients:
+      - security@example.com
+    subject_prefix: "[OpenClaw Guard]"
+    min_severity: critical

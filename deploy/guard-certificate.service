@@ -1,0 +1,16 @@
+[Unit]
+Description=Check and renew the OpenClaw Guard IP certificate
+Wants=network-online.target
+After=network-online.target caddy.service
+
+[Service]
+Type=oneshot
+User=caddy
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/caddy/guard-tls
+PrivateTmp=yes
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/guard-cert/venv/bin/python /opt/guard-cert/renew_ip.py
+ExecStartPost=+/bin/sh -ec 'if test -f /var/lib/caddy/guard-tls/needs-reload; then /bin/systemctl reload caddy && /usr/bin/unlink /var/lib/caddy/guard-tls/needs-reload; fi'

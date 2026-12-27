@@ -1,0 +1,439 @@
+{
+  "scope": "local isolated synthetic frontend QA; no remote host or delivered credentials",
+  "checks": [
+    {
+      "name": "本地隔离页面可访问",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "name": "离线与未知状态不伪报在线",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面总览 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "page": 1440,
+        "body": 1440
+      }
+    },
+    {
+      "name": "图表提供真实数据文本替代",
+      "passed": true,
+      "detail": [
+        "告警趋势，1 个日期，累计触发4",
+        "严重级别分布，高危4 次",
+        "规则命中排行，访问敏感凭据文件3 次，Token 消耗异常1 次",
+        "风险类别分布，cold_anomaly1 次，凭据访问3 次"
+      ]
+    },
+    {
+      "name": "桌面总览 可见控件具有可访问名称",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "实时故障状态明确可见",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "刷新失败有可见反馈",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "告警列表载入合成数据",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "冷通道筛选可用",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面告警 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "page": 1440,
+        "body": 1440
+      }
+    },
+    {
+      "name": "告警抽屉为模态对话框",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "抽屉初始焦点在关闭按钮",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "抽屉打开时背景不可交互",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "抽屉反向 Tab 不逃逸",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape 关闭抽屉并恢复焦点",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "抽屉关闭后背景恢复交互",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "证据链校验显示真实结果",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "证据链区块与告警可联动",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面证据链 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "page": 1440,
+        "body": 1440
+      }
+    },
+    {
+      "name": "四个预设复测场景完整",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "复测 normal-session 通过",
+      "passed": true,
+      "detail": {
+        "cold_anomalies": 0,
+        "deduplicated": 0,
+        "events": 5,
+        "hot_alerts": 0
+      }
+    },
+    {
+      "name": "复测 normal-session 后焦点移至结果",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "复测 policy-risk 通过",
+      "passed": true,
+      "detail": {
+        "cold_anomalies": 0,
+        "deduplicated": 0,
+        "events": 5,
+        "hot_alerts": 1
+      }
+    },
+    {
+      "name": "复测 policy-risk 后焦点移至结果",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "复测 statistical-anomaly 通过",
+      "passed": true,
+      "detail": {
+        "cold_anomalies": 1,
+        "deduplicated": 0,
+        "events": 5,
+        "hot_alerts": 0
+      }
+    },
+    {
+      "name": "复测 statistical-anomaly 后焦点移至结果",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "复测 evidence-dedup 通过",
+      "passed": true,
+      "detail": {
+        "cold_anomalies": 0,
+        "deduplicated": 1,
+        "events": 7,
+        "hot_alerts": 1
+      }
+    },
+    {
+      "name": "复测 evidence-dedup 后焦点移至结果",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "会话回放事件与告警关联",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "打开回放后焦点移至页面标题",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面会话回放 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "page": 1440,
+        "body": 1440
+      }
+    },
+    {
+      "name": "手机 overview 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "page": 390,
+        "body": 390
+      }
+    },
+    {
+      "name": "手机回场图表已重算宽度",
+      "passed": true,
+      "detail": {
+        "container": 360,
+        "canvas": 360
+      }
+    },
+    {
+      "name": "手机 overview 可见控件具有可访问名称",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "手机 alerts 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "page": 390,
+        "body": 390
+      }
+    },
+    {
+      "name": "手机 alerts 内容无需横向滚动",
+      "passed": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360
+      }
+    },
+    {
+      "name": "手机 alerts 可见控件具有可访问名称",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "手机 sessions 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "page": 390,
+        "body": 390
+      }
+    },
+    {
+      "name": "手机 sessions 内容无需横向滚动",
+      "passed": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360
+      }
+    },
+    {
+      "name": "手机 sessions 可见控件具有可访问名称",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "手机 integrity 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "page": 390,
+        "body": 390
+      }
+    },
+    {
+      "name": "手机 integrity 内容无需横向滚动",
+      "passed": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360
+      }
+    },
+    {
+      "name": "手机 integrity 可见控件具有可访问名称",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "手机 rules 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "page": 390,
+        "body": 390
+      }
+    },
+    {
+      "name": "手机 rules 内容无需横向滚动",
+      "passed": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360
+      }
+    },
+    {
+      "name": "手机 rules 可见控件具有可访问名称",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "手机告警状态与来源可见",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "手机会话累计触发未被隐藏",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "手机证据链当前哈希可见",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "手机规则说明可见",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "手机会话回放 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "page": 390,
+        "body": 390
+      }
+    },
+    {
+      "name": "手机告警抽屉完整位于视口内",
+      "passed": true,
+      "detail": {
+        "x": 23.40625,
+        "y": 0,
+        "width": 366.59375,
+        "height": 844
+      }
+    },
+    {
+      "name": "手机告警抽屉 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "page": 390,
+        "body": 390
+      }
+    },
+    {
+      "name": "手机菜单打开并标记展开",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "手机菜单初始焦点在关闭按钮",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "手机菜单 Tab 焦点不逃逸",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "手机菜单 Escape 关闭",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "320px 总览 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 320,
+        "page": 320,
+        "body": 320
+      }
+    },
+    {
+      "name": "320px 顶栏当前页不换行",
+      "passed": true,
+      "detail": {
+        "x": 55,
+        "y": 16.625,
+        "width": 25,
+        "height": 18.75
+      }
+    },
+    {
+      "name": "平板总览 无页面级横向溢出",
+      "passed": true,
+      "detail": {
+        "viewport": 768,
+        "page": 768,
+        "body": 768
+      }
+    },
+    {
+      "name": "无浏览器脚本或控制台错误",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "无非预期 HTTP 错误",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "无网络连接失败",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "browser_errors": [],
+  "http_failures": [],
+  "request_failures": [],
+  "expected_fault_injection": [
+    {
+      "status": 503,
+      "path": "/api/stats",
+      "purpose": "验证刷新失败反馈"
+    }
+  ],
+  "viewport_coverage": [
+    "1440x900",
+    "768x1024",
+    "390x844",
+    "320x700"
+  ],
+  "passed": true
+}

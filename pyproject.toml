@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openclaw-guard"
+version = "0.1.0"
+description = "Local-first audit and behavior security monitoring for OpenClaw Session logs"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "OpenClaw Guard contributors" }]
+keywords = ["openclaw", "agent-security", "audit", "monitoring"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = [
+    "Flask>=3.0,<4",
+    "PyYAML>=6.0,<7",
+    "waitress>=3.0,<4",
+    "watchdog>=4.0,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<10"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+openclaw_guard = ["templates/*.html", "static/*", "static/fonts/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

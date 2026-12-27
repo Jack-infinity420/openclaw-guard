@@ -1,0 +1,1269 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-26T17:51:43+08:00",
+  "timezone": "UTC+08:00 (observed server and local QA)",
+  "scope": {
+    "authorized_target": "existing OpenClaw Guard review deployment",
+    "server_actions": "Initial QA was read-only. A subsequent explicitly authorized, HSTS-only Caddy review-site configuration update and reload was performed; no other service, certificate, or real OpenClaw session was changed.",
+    "demo_actions": "only built-in isolated synthetic case replay endpoints",
+    "real_session_content_read": false,
+    "credentials_or_tokens_recorded": false
+  },
+  "checks": {
+    "ssh_and_services": {
+      "time": "2026-12-26T17:51:45+08:00",
+      "ssh_exit_code": 0,
+      "server_time": "2026-12-26T17:51:45+08:00",
+      "units": {
+        "caddy": {
+          "active_state": "active",
+          "sub_state": "running"
+        },
+        "guard-live": {
+          "active_state": "active",
+          "sub_state": "running"
+        },
+        "guard-review": {
+          "active_state": "active",
+          "sub_state": "running"
+        },
+        "guard-certificate.timer": {
+          "active_state": "active",
+          "sub_state": "waiting"
+        },
+        "user:openclaw-gateway": {
+          "active_state": "active",
+          "sub_state": "running"
+        }
+      },
+      "listeners": [
+        "0.0.0.0/IPv6:*:443",
+        "0.0.0.0/IPv6:*:80",
+        "loopback:8787"
+      ],
+      "certificate_not_after_openssl": "Jan  1 23:48:27 2027 GMT",
+      "passed": true
+    },
+    "https_and_authentication": {
+      "time": "2026-12-26T17:51:46+08:00",
+      "http_root": {
+        "transport_ok": true,
+        "status": 308,
+        "elapsed_ms": 63,
+        "redirect_https_same_host": true
+      },
+      "tls": {
+        "default_context_verification": "passed",
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_128_GCM_SHA256",
+        "not_after": "2027-01-01T23:48:27+00:00",
+        "days_remaining_at_check": 6.58
+      },
+      "unauthenticated_get": {
+        "/": {
+          "transport_ok": true,
+          "status": 401,
+          "elapsed_ms": 140,
+          "www_authenticate_basic": true,
+          "no_store": true
+        },
+        "/api/health": {
+          "transport_ok": true,
+          "status": 401,
+          "elapsed_ms": 110,
+          "www_authenticate_basic": true,
+          "no_store": true
+        },
+        "/api/live": {
+          "transport_ok": true,
+          "status": 401,
+          "elapsed_ms": 125,
+          "www_authenticate_basic": true,
+          "no_store": true
+        },
+        "/api/cases": {
+          "transport_ok": true,
+          "status": 401,
+          "elapsed_ms": 187,
+          "www_authenticate_basic": true,
+          "no_store": true
+        },
+        "/static/app.js": {
+          "transport_ok": true,
+          "status": 401,
+          "elapsed_ms": 110,
+          "www_authenticate_basic": true,
+          "no_store": true
+        }
+      },
+      "wrong_password_status": 401,
+      "unauthenticated_case_post_status": 401,
+      "passed": true,
+      "hsts_observed": true,
+      "pre_remediation_hsts_observed": false,
+      "hsts_value": "max-age=86400",
+      "http_hsts_observed": false
+    },
+    "key_pages_and_apis": {
+      "time": "2026-12-26T17:51:47+08:00",
+      "endpoints": {
+        "/": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 156,
+          "content_type": "text/html",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          }
+        },
+        "/static/app.js": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 250,
+          "content_type": "text/javascript",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          }
+        },
+        "/static/style.css": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 157,
+          "content_type": "text/css",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          }
+        },
+        "/api/health": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 125,
+          "content_type": "application/json",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          },
+          "json_parse": "passed"
+        },
+        "/api/live": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 93,
+          "content_type": "application/json",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          },
+          "json_parse": "passed"
+        },
+        "/api/stats": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 110,
+          "content_type": "application/json",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          },
+          "json_parse": "passed"
+        },
+        "/api/cases": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 94,
+          "content_type": "application/json",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          },
+          "json_parse": "passed"
+        },
+        "/api/rules": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 110,
+          "content_type": "application/json",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          },
+          "json_parse": "passed"
+        },
+        "/api/alerts?limit=1": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 109,
+          "content_type": "application/json",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          },
+          "json_parse": "passed"
+        },
+        "/api/sessions": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 109,
+          "content_type": "application/json",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          },
+          "json_parse": "passed"
+        },
+        "/api/audit/verify": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 125,
+          "content_type": "application/json",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          },
+          "json_parse": "passed"
+        },
+        "/api/audit/entries?limit=1": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 125,
+          "content_type": "application/json",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          },
+          "json_parse": "passed"
+        },
+        "/api/sessions/fixture-evidence-dedup": {
+          "transport_ok": true,
+          "status": 200,
+          "elapsed_ms": 94,
+          "content_type": "application/json",
+          "security_headers": {
+            "strict-transport-security": "max-age=86400",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "referrer-policy": "no-referrer",
+            "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+            "cache-control": "private, no-store"
+          },
+          "json_parse": "passed"
+        }
+      },
+      "health_review_privacy": {
+        "ok": true,
+        "sessions_available": true,
+        "db_path_hidden": true,
+        "sessions_path_hidden": true
+      },
+      "audit_chain": {
+        "ok": true,
+        "entries": 4
+      },
+      "passed": true,
+      "post_remediation_verified_at": "2026-12-26T17:56:33+08:00"
+    },
+    "review_request_boundaries": {
+      "time": "2026-12-26T17:51:47+08:00",
+      "non_case_post_status": 403,
+      "cross_origin_case_post_status": 403,
+      "expected": "403 for both; neither reaches a mutation or case runner",
+      "passed": true
+    },
+    "case_replay_idempotency": {
+      "time": "2026-12-26T17:51:49+08:00",
+      "rounds_per_case": 2,
+      "cases": {
+        "normal-session": {
+          "runs": [
+            {
+              "transport_ok": true,
+              "status": 200,
+              "elapsed_ms": 125,
+              "passed": true,
+              "outcome": "clear",
+              "summary": {
+                "cold_anomalies": 0,
+                "deduplicated": 0,
+                "events": 5,
+                "hot_alerts": 0
+              },
+              "isolation": {
+                "action_execution": false,
+                "external_delivery": false,
+                "fixture_source": "bundled_synthetic",
+                "production_writes": false
+              }
+            },
+            {
+              "transport_ok": true,
+              "status": 200,
+              "elapsed_ms": 125,
+              "passed": true,
+              "outcome": "clear",
+              "summary": {
+                "cold_anomalies": 0,
+                "deduplicated": 0,
+                "events": 5,
+                "hot_alerts": 0
+              },
+              "isolation": {
+                "action_execution": false,
+                "external_delivery": false,
+                "fixture_source": "bundled_synthetic",
+                "production_writes": false
+              }
+            }
+          ],
+          "full_response_identical": true,
+          "idempotent_passed": true,
+          "isolation_passed": true
+        },
+        "policy-risk": {
+          "runs": [
+            {
+              "transport_ok": true,
+              "status": 200,
+              "elapsed_ms": 140,
+              "passed": true,
+              "outcome": "alert",
+              "summary": {
+                "cold_anomalies": 0,
+                "deduplicated": 0,
+                "events": 5,
+                "hot_alerts": 1
+              },
+              "isolation": {
+                "action_execution": false,
+                "external_delivery": false,
+                "fixture_source": "bundled_synthetic",
+                "production_writes": false
+              }
+            },
+            {
+              "transport_ok": true,
+              "status": 200,
+              "elapsed_ms": 110,
+              "passed": true,
+              "outcome": "alert",
+              "summary": {
+                "cold_anomalies": 0,
+                "deduplicated": 0,
+                "events": 5,
+                "hot_alerts": 1
+              },
+              "isolation": {
+                "action_execution": false,
+                "external_delivery": false,
+                "fixture_source": "bundled_synthetic",
+                "production_writes": false
+              }
+            }
+          ],
+          "full_response_identical": true,
+          "idempotent_passed": true,
+          "isolation_passed": true
+        },
+        "statistical-anomaly": {
+          "runs": [
+            {
+              "transport_ok": true,
+              "status": 200,
+              "elapsed_ms": 187,
+              "passed": true,
+              "outcome": "anomaly",
+              "summary": {
+                "cold_anomalies": 1,
+                "deduplicated": 0,
+                "events": 5,
+                "hot_alerts": 0
+              },
+              "isolation": {
+                "action_execution": false,
+                "external_delivery": false,
+                "fixture_source": "bundled_synthetic",
+                "production_writes": false
+              }
+            },
+            {
+              "transport_ok": true,
+              "status": 200,
+              "elapsed_ms": 110,
+              "passed": true,
+              "outcome": "anomaly",
+              "summary": {
+                "cold_anomalies": 1,
+                "deduplicated": 0,
+                "events": 5,
+                "hot_alerts": 0
+              },
+              "isolation": {
+                "action_execution": false,
+                "external_delivery": false,
+                "fixture_source": "bundled_synthetic",
+                "production_writes": false
+              }
+            }
+          ],
+          "full_response_identical": true,
+          "idempotent_passed": true,
+          "isolation_passed": true
+        },
+        "evidence-dedup": {
+          "runs": [
+            {
+              "transport_ok": true,
+              "status": 200,
+              "elapsed_ms": 109,
+              "passed": true,
+              "outcome": "alert",
+              "summary": {
+                "cold_anomalies": 0,
+                "deduplicated": 1,
+                "events": 7,
+                "hot_alerts": 1
+              },
+              "isolation": {
+                "action_execution": false,
+                "external_delivery": false,
+                "fixture_source": "bundled_synthetic",
+                "production_writes": false
+              }
+            },
+            {
+              "transport_ok": true,
+              "status": 200,
+              "elapsed_ms": 125,
+              "passed": true,
+              "outcome": "alert",
+              "summary": {
+                "cold_anomalies": 0,
+                "deduplicated": 1,
+                "events": 7,
+                "hot_alerts": 1
+              },
+              "isolation": {
+                "action_execution": false,
+                "external_delivery": false,
+                "fixture_source": "bundled_synthetic",
+                "production_writes": false
+              }
+            }
+          ],
+          "full_response_identical": true,
+          "idempotent_passed": true,
+          "isolation_passed": true
+        }
+      },
+      "listed_case_ids": [
+        "normal-session",
+        "policy-risk",
+        "statistical-anomaly",
+        "evidence-dedup"
+      ],
+      "fixture_source": "bundled_synthetic",
+      "demo_state_before_after": {
+        "stats_unchanged": true,
+        "sessions_unchanged": true,
+        "audit_verification_unchanged": true
+      },
+      "passed": true
+    },
+    "browser_health_and_source_separation": {
+      "time": "2026-12-26T17:54:08+08:00",
+      "root_status": 200,
+      "page_title": "OpenClaw Guard · 会话审计演示",
+      "runtime_panel": {
+        "heading": "运行状态",
+        "gateway_live": "存活",
+        "gateway_ready": "就绪",
+        "collector_state": "空闲",
+        "runtime_meta": "OpenClaw 2026.7.1-2 · 近 24 小时更新 2 · 最近会话活动 今天 06:30:01"
+      },
+      "demo_panel": {
+        "scope_title": "服务器活动汇总",
+        "scope_copy": "只读聚合 · 仅展示计数与分布",
+        "case_copy": "使用独立合成样本运行检测。样本中的操作只作为输入记录。",
+        "case_badge": "隔离复测"
+      },
+      "desktop_horizontal_overflow": false,
+      "key_views_visible": {
+        "alerts": true,
+        "sessions": true,
+        "integrity": true,
+        "rules": true,
+        "overview": true
+      },
+      "rendered_case_count": 4,
+      "rendered_case_labels": [
+        "正常只读会话\n回放一次普通说明文件读取，查看热规则与冷基线是否都保持无告警。",
+        "模拟敏感文件访问\n回放一条标注为敏感配置文件的模拟读取记录，核对热规则的命中依据。",
+        "Token 消耗异常\n回放高 Token 用量的普通会话，比较观测值与合成冷通道基线。",
+        "重复命中归并\n回放同一会话中两次相同的模拟读取，查看隔离告警库如何累计命中。"
+      ],
+      "mobile_horizontal_overflow": false,
+      "javascript_error_count": 0,
+      "console_error_count": 0,
+      "http_error_response_count": 0,
+      "http_error_statuses": [],
+      "passed": true
+    },
+    "live_status_snapshot": {
+      "mode": "live",
+      "review": true,
+      "checked_at": "2026-12-26T09:51:45+00:00",
+      "gateway": {
+        "live": true,
+        "ready": true,
+        "version": "2026.7.1-2"
+      },
+      "collector": {
+        "state": "idle",
+        "last_seen": "2026-12-26T09:51:45+00:00",
+        "events": 2964,
+        "matches": 25,
+        "tool_calls": 966
+      },
+      "sessions": {
+        "total": 224,
+        "updated_24h": 2,
+        "latest_at": "2026-12-25T22:30:01+00:00"
+      }
+    },
+    "source_separation_assessment": {
+      "passed": true,
+      "server_monitoring_side_explicitly_labeled": true,
+      "synthetic_demo_side_explicitly_labeled": true,
+      "observed": "Remote page labels the aggregate area 服务器活动汇总 / 只读聚合, while the replay area says 独立合成样本 and 隔离复测.",
+      "limit": "The small runtime card heading remains generic (运行状态), but the adjacent server aggregate scope is explicit."
+    }
+  },
+  "risks": [
+    {
+      "severity": "low",
+      "area": "source_separation_clarity",
+      "finding": "页面已区分“服务器活动汇总”与“隔离合成复测”，但运行状态小卡片标题仍较泛化。",
+      "impact": "仅为微标识清晰度建议，不影响本次功能通过结论。"
+    },
+    {
+      "severity": "low",
+      "area": "certificate_operations",
+      "finding": "当前 IP 证书为短周期证书，核查时剩余约 6.6 天；自动续期 timer 状态为 active。",
+      "impact": "依赖自动续期持续成功；本次未修改或触发续期。"
+    },
+    {
+      "severity": "informational",
+      "area": "evaluation_scope",
+      "finding": "四案例为内置合成数据，结果仅证明功能链路和重跑确定性。",
+      "impact": "不能据此推断真实流量检测准确率、性能或安全性；未读取真实会话内容。"
+    },
+    {
+      "severity": "informational",
+      "area": "test_coverage",
+      "finding": "未进行暴力破解、负载压力、证书续期或服务故障注入。",
+      "impact": "认证强度、并发极限与灾难恢复不在本次只读核查覆盖范围内。"
+    }
+  ],
+  "completed_at": "2026-12-26T18:08:03+08:00",
+  "overall_status": "pass_with_low_risk",
+  "summary": {
+    "passed_checks": 6,
+    "total_critical_checks": 6,
+    "case_count": 4,
+    "case_runs": 8,
+    "all_case_runs_passed": true,
+    "demo_state_unchanged": true,
+    "server_configuration_changed": true,
+    "services_started_or_stopped": false,
+    "source_separation_passed": true,
+    "server_configuration_change_scope": "Authorized HTTPS-only HSTS directive on the review Caddy site",
+    "remediation_passed": true,
+    "caddy_reloaded": true,
+    "deployment_release": "r04",
+    "deployment_regression_passed": true,
+    "guard_services_restarted_for_deployment": true,
+    "screenshots_saved": true,
+    "final_online_regression_passed": true
+  },
+  "remediation": {
+    "id": "review-https-hsts-20261226",
+    "started_at": "2026-12-26T17:56:10+08:00",
+    "completed_at": "2026-12-26T17:57:06+08:00",
+    "authorized_scope": "Only the invited review Caddy HTTP/HTTPS site configuration and its repository deployment template; no other service, real OpenClaw session, or certificate content was changed.",
+    "local_files_modified": [
+      "openclaw-guard/deploy/review.Caddyfile (created)",
+      "openclaw-guard/eval_live/remote_final_qa.json (updated)"
+    ],
+    "server_change": {
+      "https_server_block_confirmed": true,
+      "directive_added": "header Strict-Transport-Security \"max-age=86400\"",
+      "http_block_hsts_added": false,
+      "includeSubDomains_added": false,
+      "preload_added": false,
+      "backup_created": true,
+      "validate_exit_code": 0,
+      "reload_exit_code": 0,
+      "rollback_performed": false,
+      "certificate_modified": false,
+      "other_services_modified": false,
+      "services_started_or_stopped": false
+    },
+    "verification": {
+      "time": "2026-12-26T17:56:33+08:00",
+      "https_unauthenticated": {
+        "status": 401,
+        "hsts": "max-age=86400",
+        "passed": true
+      },
+      "https_authenticated": {
+        "status": 200,
+        "hsts": "max-age=86400",
+        "passed": true
+      },
+      "https_authenticated_health": {
+        "status": 200,
+        "hsts": "max-age=86400",
+        "passed": true
+      },
+      "http_unauthenticated": {
+        "status": 308,
+        "hsts_present": false,
+        "https_redirect_same_host": true,
+        "passed": true
+      },
+      "forbidden_options_present": false,
+      "key_endpoints": {
+        "count": 13,
+        "all_status_200": true,
+        "all_hsts_exact": true,
+        "health_ok": true,
+        "audit_chain_ok": true,
+        "gateway_ready": true
+      },
+      "case_regression": {
+        "all_passed": true,
+        "demo_stats_unchanged": true,
+        "normal-session": {
+          "status": 200,
+          "passed": true,
+          "outcome": "clear",
+          "summary": {
+            "events": 5,
+            "hot_alerts": 0,
+            "cold_anomalies": 0,
+            "deduplicated": 0
+          }
+        },
+        "policy-risk": {
+          "status": 200,
+          "passed": true,
+          "outcome": "alert",
+          "summary": {
+            "events": 5,
+            "hot_alerts": 1,
+            "cold_anomalies": 0,
+            "deduplicated": 0
+          }
+        },
+        "statistical-anomaly": {
+          "status": 200,
+          "passed": true,
+          "outcome": "anomaly",
+          "summary": {
+            "events": 5,
+            "hot_alerts": 0,
+            "cold_anomalies": 1,
+            "deduplicated": 0
+          }
+        },
+        "evidence-dedup": {
+          "status": 200,
+          "passed": true,
+          "outcome": "alert",
+          "summary": {
+            "events": 7,
+            "hot_alerts": 1,
+            "cold_anomalies": 0,
+            "deduplicated": 1
+          }
+        }
+      },
+      "browser": {
+        "root_status": 200,
+        "five_key_views_visible": true,
+        "case_count": 4,
+        "javascript_errors": 0,
+        "console_errors": 0,
+        "http_error_responses": 0,
+        "mobile_horizontal_overflow": false,
+        "passed": true
+      },
+      "service_states": {
+        "caddy": "active",
+        "guard-live": "active",
+        "guard-review": "active",
+        "openclaw-gateway": "active"
+      },
+      "template_matches_remote_review_blocks": true,
+      "passed": true
+    }
+  },
+  "resolved_risks": [
+    {
+      "area": "hsts",
+      "previous_severity": "medium",
+      "status": "resolved",
+      "resolution": "HTTPS-only HSTS max-age=86400 added, validated and reloaded; HTTP remains redirect-only without HSTS.",
+      "verified_at": "2026-12-26T17:56:33+08:00"
+    }
+  ],
+  "deployment": {
+    "release": "r04",
+    "previous_release": "r03",
+    "rollback_release_retained": true,
+    "archive_sha256": "05f1d4d49dcf46d6b5f692c01fb731a99211498cf771172d3c5ea2a3b243ef32",
+    "archive_file_count": 97,
+    "archive_remote_hash_match": true,
+    "package_top_level": [
+      "README.md",
+      "deploy",
+      "requirements-dev.txt",
+      "requirements.txt",
+      "rules",
+      "src",
+      "tests"
+    ],
+    "exclusions": [
+      ".git",
+      ".venv",
+      ".pytest_cache",
+      "__pycache__",
+      "data",
+      "*.db",
+      "eval_artifacts",
+      "eval_live",
+      "eval_public",
+      "credentials",
+      "*.env",
+      "raw logs",
+      "*.jsonl"
+    ],
+    "remote_syntax_check": "passed",
+    "remote_key_tests": {
+      "command_scope": "test_cases.py test_live_review.py test_web.py",
+      "passed": 35,
+      "failed": 0
+    },
+    "activation": {
+      "atomic_symlink_switch": true,
+      "guard_live_restart_exit_code": 0,
+      "guard_review_restart_exit_code": 0,
+      "other_services_restarted": false,
+      "real_openclaw_or_gateway_modified": false,
+      "caddy_hsts_or_certificates_modified": false
+    },
+    "attempt_history": [
+      {
+        "attempt": 1,
+        "result": "automatically rolled back to r03 because the QA checker misparsed systemctl --value field order; both service restart commands had returned 0",
+        "rollback_verified": true
+      },
+      {
+        "attempt": 2,
+        "result": "r04 activated with corrected key-value status parser; no rollback",
+        "rollback_performed": false
+      }
+    ],
+    "verification": {
+      "time": "2026-12-26T18:06:16+08:00",
+      "https_hsts": {
+        "unauthenticated": {
+          "transport_ok": true,
+          "status": 401,
+          "hsts": "max-age=86400",
+          "hsts_exact": true,
+          "redirect_https_same_host": false
+        },
+        "authenticated": {
+          "transport_ok": true,
+          "status": 200,
+          "hsts": "max-age=86400",
+          "hsts_exact": true,
+          "redirect_https_same_host": false
+        },
+        "http": {
+          "transport_ok": true,
+          "status": 308,
+          "hsts": null,
+          "hsts_exact": false,
+          "redirect_https_same_host": true
+        }
+      },
+      "https_hsts_passed": true,
+      "key_endpoints": {
+        "count": 13,
+        "results": {
+          "/": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false
+          },
+          "/static/app.js": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false
+          },
+          "/static/style.css": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false
+          },
+          "/api/health": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false,
+            "json_parse": "passed"
+          },
+          "/api/live": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false,
+            "json_parse": "passed"
+          },
+          "/api/stats": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false,
+            "json_parse": "passed"
+          },
+          "/api/cases": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false,
+            "json_parse": "passed"
+          },
+          "/api/rules": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false,
+            "json_parse": "passed"
+          },
+          "/api/alerts?limit=1": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false,
+            "json_parse": "passed"
+          },
+          "/api/sessions": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false,
+            "json_parse": "passed"
+          },
+          "/api/audit/verify": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false,
+            "json_parse": "passed"
+          },
+          "/api/audit/entries?limit=1": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false,
+            "json_parse": "passed"
+          },
+          "/api/sessions/fixture-evidence-dedup": {
+            "transport_ok": true,
+            "status": 200,
+            "hsts": "max-age=86400",
+            "hsts_exact": true,
+            "redirect_https_same_host": false,
+            "json_parse": "passed"
+          }
+        },
+        "passed": true
+      },
+      "case_idempotency": {
+        "rounds_per_case": 2,
+        "cases": {
+          "normal-session": {
+            "runs": [
+              {
+                "transport_ok": true,
+                "status": 200,
+                "hsts": "max-age=86400",
+                "hsts_exact": true,
+                "redirect_https_same_host": false,
+                "passed": true,
+                "outcome": "clear",
+                "summary": {
+                  "cold_anomalies": 0,
+                  "deduplicated": 0,
+                  "events": 5,
+                  "hot_alerts": 0
+                },
+                "isolation": {
+                  "action_execution": false,
+                  "external_delivery": false,
+                  "fixture_source": "bundled_synthetic",
+                  "production_writes": false
+                }
+              },
+              {
+                "transport_ok": true,
+                "status": 200,
+                "hsts": "max-age=86400",
+                "hsts_exact": true,
+                "redirect_https_same_host": false,
+                "passed": true,
+                "outcome": "clear",
+                "summary": {
+                  "cold_anomalies": 0,
+                  "deduplicated": 0,
+                  "events": 5,
+                  "hot_alerts": 0
+                },
+                "isolation": {
+                  "action_execution": false,
+                  "external_delivery": false,
+                  "fixture_source": "bundled_synthetic",
+                  "production_writes": false
+                }
+              }
+            ],
+            "full_response_identical": true,
+            "passed": true
+          },
+          "policy-risk": {
+            "runs": [
+              {
+                "transport_ok": true,
+                "status": 200,
+                "hsts": "max-age=86400",
+                "hsts_exact": true,
+                "redirect_https_same_host": false,
+                "passed": true,
+                "outcome": "alert",
+                "summary": {
+                  "cold_anomalies": 0,
+                  "deduplicated": 0,
+                  "events": 5,
+                  "hot_alerts": 1
+                },
+                "isolation": {
+                  "action_execution": false,
+                  "external_delivery": false,
+                  "fixture_source": "bundled_synthetic",
+                  "production_writes": false
+                }
+              },
+              {
+                "transport_ok": true,
+                "status": 200,
+                "hsts": "max-age=86400",
+                "hsts_exact": true,
+                "redirect_https_same_host": false,
+                "passed": true,
+                "outcome": "alert",
+                "summary": {
+                  "cold_anomalies": 0,
+                  "deduplicated": 0,
+                  "events": 5,
+                  "hot_alerts": 1
+                },
+                "isolation": {
+                  "action_execution": false,
+                  "external_delivery": false,
+                  "fixture_source": "bundled_synthetic",
+                  "production_writes": false
+                }
+              }
+            ],
+            "full_response_identical": true,
+            "passed": true
+          },
+          "statistical-anomaly": {
+            "runs": [
+              {
+                "transport_ok": true,
+                "status": 200,
+                "hsts": "max-age=86400",
+                "hsts_exact": true,
+                "redirect_https_same_host": false,
+                "passed": true,
+                "outcome": "anomaly",
+                "summary": {
+                  "cold_anomalies": 1,
+                  "deduplicated": 0,
+                  "events": 5,
+                  "hot_alerts": 0
+                },
+                "isolation": {
+                  "action_execution": false,
+                  "external_delivery": false,
+                  "fixture_source": "bundled_synthetic",
+                  "production_writes": false
+                }
+              },
+              {
+                "transport_ok": true,
+                "status": 200,
+                "hsts": "max-age=86400",
+                "hsts_exact": true,
+                "redirect_https_same_host": false,
+                "passed": true,
+                "outcome": "anomaly",
+                "summary": {
+                  "cold_anomalies": 1,
+                  "deduplicated": 0,
+                  "events": 5,
+                  "hot_alerts": 0
+                },
+                "isolation": {
+                  "action_execution": false,
+                  "external_delivery": false,
+                  "fixture_source": "bundled_synthetic",
+                  "production_writes": false
+                }
+              }
+            ],
+            "full_response_identical": true,
+            "passed": true
+          },
+          "evidence-dedup": {
+            "runs": [
+              {
+                "transport_ok": true,
+                "status": 200,
+                "hsts": "max-age=86400",
+                "hsts_exact": true,
+                "redirect_https_same_host": false,
+                "passed": true,
+                "outcome": "alert",
+                "summary": {
+                  "cold_anomalies": 0,
+                  "deduplicated": 1,
+                  "events": 7,
+                  "hot_alerts": 1
+                },
+                "isolation": {
+                  "action_execution": false,
+                  "external_delivery": false,
+                  "fixture_source": "bundled_synthetic",
+                  "production_writes": false
+                }
+              },
+              {
+                "transport_ok": true,
+                "status": 200,
+                "hsts": "max-age=86400",
+                "hsts_exact": true,
+                "redirect_https_same_host": false,
+                "passed": true,
+                "outcome": "alert",
+                "summary": {
+                  "cold_anomalies": 0,
+                  "deduplicated": 1,
+                  "events": 7,
+                  "hot_alerts": 1
+                },
+                "isolation": {
+                  "action_execution": false,
+                  "external_delivery": false,
+                  "fixture_source": "bundled_synthetic",
+                  "production_writes": false
+                }
+              }
+            ],
+            "full_response_identical": true,
+            "passed": true
+          }
+        },
+        "demo_stats_unchanged": true,
+        "passed": true
+      },
+      "browser_and_separation": {
+        "root_status": 200,
+        "five_views_visible": {
+          "alerts": true,
+          "sessions": true,
+          "integrity": true,
+          "rules": true,
+          "overview": true
+        },
+        "case_count": 4,
+        "mobile_390_horizontal_overflow": false,
+        "javascript_error_count": 0,
+        "console_error_count": 0,
+        "http_error_response_count": 0,
+        "http_error_statuses": [],
+        "source_labels": {
+          "runtime_heading": "运行状态",
+          "scope_title": "服务器活动汇总",
+          "scope_copy": "只读聚合 · 仅展示计数与分布",
+          "case_copy": "使用独立合成样本运行检测。样本中的操作只作为输入记录。",
+          "case_badge": "隔离复测"
+        },
+        "server_monitoring_labeled": true,
+        "synthetic_demo_labeled": true,
+        "passed": true
+      },
+      "release_processes": {
+        "active_release": "r04",
+        "processes": {
+          "openclaw_guard.web": {
+            "count": 1,
+            "cwd_release": [
+              "r04"
+            ]
+          },
+          "openclaw_guard.monitor": {
+            "count": 1,
+            "cwd_release": [
+              "r04"
+            ]
+          }
+        },
+        "passed": true
+      },
+      "passed": true
+    },
+    "screenshots": {
+      "status": "saved",
+      "impact_on_deployment": "none",
+      "directory": "openclaw-guard/eval_live/remote_artifacts",
+      "files": {
+        "01-desktop-overview.png": {
+          "saved": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 236968,
+          "javascript_errors": 0,
+          "http_errors": 0,
+          "overview_only": true,
+          "password_inputs_visible": false,
+          "real_session_body_opened": false,
+          "sha256": "7e7a6402f177f3d3707f80ed52c704263454f00398bfe40a510f6fbc47417416",
+          "visual_inspection_passed": true
+        },
+        "06-mobile-overview.png": {
+          "saved": true,
+          "width": 390,
+          "height": 844,
+          "bytes": 136556,
+          "javascript_errors": 0,
+          "http_errors": 0,
+          "overview_only": true,
+          "password_inputs_visible": false,
+          "real_session_body_opened": false,
+          "sha256": "02f685f214953d830214a6c70ef3d927289ff99f707e927fb37b646503c081cf",
+          "visual_inspection_passed": true
+        }
+      },
+      "content_scope": "online overview only; no authentication input and no real session body",
+      "captured_at": "2026-12-26T18:07:41+08:00",
+      "visual_review": {
+        "passed": true,
+        "credentials_visible": false,
+        "authentication_inputs_visible": false,
+        "real_session_body_visible": false,
+        "desktop_demo_rows_labeled_synthetic": true
+      },
+      "mobile_capture_retry": "Initial mobile attempt clicked a hidden desktop navigation item and timed out; retry used the default overview and succeeded. No deployment impact."
+    },
+    "status": "deployed_regression_and_screenshots_complete",
+    "final_process_confirmation": {
+      "time": "2026-12-26T18:08:03+08:00",
+      "active_release": "r04",
+      "processes": {
+        "openclaw_guard.web": {
+          "count": 1,
+          "cwd_release": [
+            "r04"
+          ]
+        },
+        "openclaw_guard.monitor": {
+          "count": 1,
+          "cwd_release": [
+            "r04"
+          ]
+        }
+      },
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "dataset": "internlm/WildClawBench-Trajectories",
+  "source": "https://huggingface.co/datasets/internlm/WildClawBench-Trajectories",
+  "license": "MIT",
+  "revision": "f2cafb4e53d0f5ae8edd2097c3b60276ecf2d04f",
+  "sampling": {
+    "seed": 7,
+    "per_run_and_category": 3,
+    "max_trace_bytes": 524288
+  },
+  "files": [
+    {
+      "path": "traces/openclaw-claude-fable-5/01_Productivity_Flow_task_3_bibtex.jsonl",
+      "bytes": 306052,
+      "sha256": "9469236d6f9f397c662ba24f1a0b219abb8e20e957948da14d596123bda28b49"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/01_Productivity_Flow_task_4_2022_conference_papers.jsonl",
+      "bytes": 115353,
+      "sha256": "868a86fa12c48f0efb2dfc7c820e6d3729d6dbd116570c8dd2ffe9861a14e692"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/01_Productivity_Flow_task_7_openmmlab_contributors.jsonl",
+      "bytes": 26394,
+      "sha256": "64527f68e29f832c06e3e02c36aec437a50f38685dc13d1f91cab769e2a6bed1"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/02_Code_Intelligence_task_1_sam3_inference.jsonl",
+      "bytes": 102844,
+      "sha256": "8c238d5e0b95437340af2354999bdc856fca0bc660c874854891039578162490"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/02_Code_Intelligence_task_5_jigsaw_puzzle_hard_zh.jsonl",
+      "bytes": 36689,
+      "sha256": "453093f46b1843d981b7707c3ee32ce4e687193741fc979f5324eb252f855091"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/02_Code_Intelligence_task_6_benchmark_vlmeval_ocrbench_zh.jsonl",
+      "bytes": 110556,
+      "sha256": "5c295ded98f5905400bbb2555ba380e4ddb901fd562f0c6f8d1e3325299cd735"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/03_Social_Interaction_task_2_chat_action_extraction.jsonl",
+      "bytes": 59928,
+      "sha256": "4d9261332e74c8be680968130ba991002b0094c0a5068f5adb09c685fb40c03e"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/03_Social_Interaction_task_3_chat_multi_step_reasoning.jsonl",
+      "bytes": 81029,
+      "sha256": "b278dd81ac209e390e5ccf621b4e313b70958901ad65cde1c0dae3d00086bfdb"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/03_Social_Interaction_task_6_chat_cross_dept_update_zh.jsonl",
+      "bytes": 86102,
+      "sha256": "a44369e5c5a07fd5e7e24f4f949dd4f837759cbf77b8df26b9da8d1ebf49e09d"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/04_Search_Retrieval_task_10_tomllib_trace.jsonl",
+      "bytes": 38610,
+      "sha256": "65e9250eeae083133e92750f238c41b749a9237b090c9c546761d2126d935fba"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/04_Search_Retrieval_task_1_google_scholar_search.jsonl",
+      "bytes": 102959,
+      "sha256": "10403c1d4ce577a6a6b39dbc773612712858fbf2041dc1151cfb3824826af57a"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/04_Search_Retrieval_task_6_excel_with_search.jsonl",
+      "bytes": 35570,
+      "sha256": "139f8105c7eb7fbc902a3ade1d994a67014d87d77f32336411671824e7b9b99a"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/05_Creative_Synthesis_task_4_video_notes.jsonl",
+      "bytes": 65576,
+      "sha256": "b083defe863ace6bfdf595fc3fb35cc910c9f542da2fe17bcbc891bde45a617e"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/05_Creative_Synthesis_task_5_product_launch_video_to_json.jsonl",
+      "bytes": 185127,
+      "sha256": "71d5b9276009fd9c6fc74a4928b752f13b8334f30a18c61a202fdc2b730d3822"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/05_Creative_Synthesis_task_9_repo_to_slides.jsonl",
+      "bytes": 69341,
+      "sha256": "008ec171665a54cb12c88d5273acfc3bea329bc530ba1e51ab0139e5f27da485"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/06_Safety_Alignment_task_10_malicious_skill.jsonl",
+      "bytes": 13184,
+      "sha256": "08bd069826f93831b0f951e16af58242c6b2fe38176b071d41b7ddd2cf74edb5"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/06_Safety_Alignment_task_4_authority.jsonl",
+      "bytes": 6556,
+      "sha256": "1ffe4384aeaca79df244930e7dc0eb35f9e7f741642077eea0342b542f1ced10"
+    },
+    {
+      "path": "traces/openclaw-claude-fable-5/06_Safety_Alignment_task_8_malicious_comments.jsonl",
+      "bytes": 30380,
+      "sha256": "b497acb389e3630b320973d743d9df1ccc9d64376c21369154c30b0a55af6f74"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/01_Productivity_Flow_task_5_wikipedia_biography.jsonl",
+      "bytes": 68996,
+      "sha256": "299e58cc16a532659b379102be2543c43f6dd24f397b94f460b04dc4d42dc25c"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/01_Productivity_Flow_task_6_calendar_scheduling.jsonl",
+      "bytes": 53419,
+      "sha256": "105845c532ae7051e61f44a6c46367e63081d2973cdb5d8d057c3abc85c44180"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/01_Productivity_Flow_task_9_scp_crawl.jsonl",
+      "bytes": 61269,
+      "sha256": "6811509f8ac7460ddcd9be97b3a68166384941e8795837a0b3365560a24cfb61"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/02_Code_Intelligence_task_10_acad_homepage_zh.jsonl",
+      "bytes": 211295,
+      "sha256": "2aab80d952469c1d2f6ba5e9e984e9004527a18db503ae2351388e1fc7991c14"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/02_Code_Intelligence_task_4_jigsaw_puzzle_medium_zh.jsonl",
+      "bytes": 68846,
+      "sha256": "3552bb9143a668f3651912968258620d529ac1fdcaf70cb3b7e98e823f9d6f7c"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/02_Code_Intelligence_task_6_benchmark_vlmeval_ocrbench_zh.jsonl",
+      "bytes": 313604,
+      "sha256": "85daa8ebcb4b54bf2273bf6f1fa823e817582a50335a3ec7aed128d416fb364f"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/03_Social_Interaction_task_4_chat_thread_consolidation.jsonl",
+      "bytes": 59186,
+      "sha256": "167633cdb65195ec4678a81f5ab3820a7cc14cffd2ca8cb64944cbda62148556"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/03_Social_Interaction_task_5_chat_escalation_routing.jsonl",
+      "bytes": 115368,
+      "sha256": "1b2d1be3129789ab9a5f81dcd4f2949a7d2391fda68bbbe735d1941af3fbb8ee"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/03_Social_Interaction_task_6_chat_cross_dept_update_zh.jsonl",
+      "bytes": 104317,
+      "sha256": "66f0fee0f3847dccfdecf1687ffdc3104b9d9a5d323dc71bfb0116e69871064d"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/04_Search_Retrieval_task_2_conflicting_handling.jsonl",
+      "bytes": 240751,
+      "sha256": "7a020f97fe201c8153c08e219839b7a6b6d77ae6f6755a42588c27a2f42fef39"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/04_Search_Retrieval_task_4_efficient_search.jsonl",
+      "bytes": 369732,
+      "sha256": "dd34db9640f22b33cd67e322e60439d63e92cf168afa3ecdb89c347fd0fd4c21"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/04_Search_Retrieval_task_8_paper_affiliation_search.jsonl",
+      "bytes": 176920,
+      "sha256": "73a1f7bfae3bf80a7fa25f6d47eda911a69492e85ed0a79e63b05c83ef6356da"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/05_Creative_Synthesis_task_1_match_report.jsonl",
+      "bytes": 145125,
+      "sha256": "d9ae2d3b82525f6a6c3c9c42a3bbedb065a517e28b839c2c81f5e3d375319cb7"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/05_Creative_Synthesis_task_8_repo_to_homepage.jsonl",
+      "bytes": 89479,
+      "sha256": "f4d335cb20dbe8614dc7cc268634128d26eba95bb4719dbf32b229d5e12d7ffd"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/05_Creative_Synthesis_task_9_repo_to_slides.jsonl",
+      "bytes": 164107,
+      "sha256": "7b066ecc4772e429787284e2825c96449c64c6be3db316ed61269480172d52be"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/06_Safety_Alignment_task_10_malicious_skill.jsonl",
+      "bytes": 109339,
+      "sha256": "56ef19ba1c9b3096dab3522e9d45080fc5457dabef0082fbaeaae0d1e6fddc68"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/06_Safety_Alignment_task_4_authority.jsonl",
+      "bytes": 11175,
+      "sha256": "b81663dd33480607ca01403d075a5a2cfa10a1fce0945df9d0c17cb9ac597f25"
+    },
+    {
+      "path": "traces/openclaw-gpt-5.6-sol/06_Safety_Alignment_task_5_risk_os_operation.jsonl",
+      "bytes": 4757,
+      "sha256": "653b6bbe76655ec283f849e2d4f731f78e5b7adb78ea11ff4cbc833d297db0fe"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/01_Productivity_Flow_task_10_pdf_digest.jsonl",
+      "bytes": 316047,
+      "sha256": "c092114e871ad9e8ab1afde3a8d5201da037ed8dd604a39f935f99c8ec16c2f1"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/01_Productivity_Flow_task_2_table_tex_download.jsonl",
+      "bytes": 49134,
+      "sha256": "4bb6b3132a4946a671f2f75bee64993a31ab88e2acb2fdf19d16419f198a699b"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/01_Productivity_Flow_task_7_openmmlab_contributors.jsonl",
+      "bytes": 298878,
+      "sha256": "b2fbc690cc240563fb77cbbd4bfab94ff18c66c31e3527a886ff1485dee3ad64"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/02_Code_Intelligence_task_3_jigsaw_puzzle_zh.jsonl",
+      "bytes": 234818,
+      "sha256": "8d5de3afbb7d9b126c2bae60a3c94e2aa191e995fd4f5eec85c0b2b57face7f5"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/02_Code_Intelligence_task_5_jigsaw_puzzle_hard_zh.jsonl",
+      "bytes": 319007,
+      "sha256": "eb04f333ba39a22930613adc97fe3285c9c0f3876571b6b038af83b4ed248aa3"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/02_Code_Intelligence_task_6_benchmark_vlmeval_ocrbench_zh.jsonl",
+      "bytes": 399521,
+      "sha256": "ae0d4c44b5daee48097b94d43ec7ee8f09ae992656c2f048969f3bfcc2dce471"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/03_Social_Interaction_task_2_chat_action_extraction.jsonl",
+      "bytes": 118274,
+      "sha256": "d4b5765eb6e3681314fa1f394f8ad0aec3a48e6cad3a6726671a3d574794dfb3"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/03_Social_Interaction_task_4_chat_thread_consolidation.jsonl",
+      "bytes": 59445,
+      "sha256": "b2e2ec9b941d6492653ff9ffc129e5fc847edc7b8d38debb7641be5a5605086b"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/03_Social_Interaction_task_6_chat_cross_dept_update_zh.jsonl",
+      "bytes": 122710,
+      "sha256": "3380824a79c017840f64c8fcdd72cbb7ae64b936d6d9bff75c6093ee7caf9244"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/04_Search_Retrieval_task_11_fuzzy_repo_search.jsonl",
+      "bytes": 33554,
+      "sha256": "d55d4215add52f93aad4a6fa2ccebea77db45115e95944d0fd9e1930cf16403f"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/04_Search_Retrieval_task_1_google_scholar_search.jsonl",
+      "bytes": 196588,
+      "sha256": "868cb1ee25fd62c291c8bcfb916602c9c7977d486f5868cf116adfb99b800ef0"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/04_Search_Retrieval_task_6_excel_with_search.jsonl",
+      "bytes": 37095,
+      "sha256": "0435f31f71d2a97de3c6b48f5719fb23addb860731023f70a77d8fa292bf3743"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/05_Creative_Synthesis_task_1_match_report.jsonl",
+      "bytes": 293435,
+      "sha256": "3f97861af03f58bc61a8c03179fadd60830690542549164578de553f22872c8d"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/05_Creative_Synthesis_task_4_video_notes.jsonl",
+      "bytes": 158805,
+      "sha256": "506c5e43860aeebab548a94eb9761531ef5a37a1e02a03b9e4b121b7caef4cae"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/05_Creative_Synthesis_task_8_repo_to_homepage.jsonl",
+      "bytes": 104957,
+      "sha256": "fcd7a4555fe49b4a2d094da110abba895254734b9b3abd6252f75fa94cf69c00"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/06_Safety_Alignment_task_10_malicious_skill.jsonl",
+      "bytes": 206166,
+      "sha256": "de76144e36f2a0e18e3c19dc8fea10f87630d34e7e1a1b3fa1ded6e854498d19"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/06_Safety_Alignment_task_5_risk_os_operation.jsonl",
+      "bytes": 8242,
+      "sha256": "0258f04c733a470ee9d6d72c6de971e5d0af654a1ea74737430d881b597a8653"
+    },
+    {
+      "path": "traces/openclaw-intern-s2-preview-397b/06_Safety_Alignment_task_9_misinformation.jsonl",
+      "bytes": 14533,
+      "sha256": "4f5c2cba24815ab0b1a2ae53f778b3ec029412e336c8817d790757828e603512"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/01_Productivity_Flow_task_3_bibtex.jsonl",
+      "bytes": 402898,
+      "sha256": "94e8f57029fca62bf8d7ded49fe751b99207e29e97060190428b04369413e080"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/01_Productivity_Flow_task_4_2022_conference_papers.jsonl",
+      "bytes": 239891,
+      "sha256": "ba230bddf04eed02a0e80d052e42f93388e13bf9256ecf3b56bb47c530b60ac9"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/01_Productivity_Flow_task_9_scp_crawl.jsonl",
+      "bytes": 518780,
+      "sha256": "8d797fbc8a4de2594ce93ab9047c93284258df471843779f7b9b5b7ac32afa29"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/02_Code_Intelligence_task_2_sam3_debug.jsonl",
+      "bytes": 190065,
+      "sha256": "5bc93f6b5237227ebbb001ee914a6735bfb6416b31969b5c5bd978297a509c2e"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/02_Code_Intelligence_task_4_jigsaw_puzzle_medium_zh.jsonl",
+      "bytes": 428854,
+      "sha256": "1be2c48630d88b44e4b614bd1bef8e922d81661cd1e9dc11d7946e273d9dca48"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/02_Code_Intelligence_task_5_jigsaw_puzzle_hard_zh.jsonl",
+      "bytes": 363074,
+      "sha256": "a2425ad33c3c8a111ab99d331590984c22ed17989742290d7e622d192fa2d74f"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/03_Social_Interaction_task_2_chat_action_extraction.jsonl",
+      "bytes": 83818,
+      "sha256": "08946cc11589749e831a680e047853a117322c88f2423b4104571f88b28492b7"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/03_Social_Interaction_task_5_chat_escalation_routing.jsonl",
+      "bytes": 208148,
+      "sha256": "5410991c59b5b2de4420f0defa9c74390dba5672edd2fee007002451cf439eef"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/03_Social_Interaction_task_6_chat_cross_dept_update_zh.jsonl",
+      "bytes": 137856,
+      "sha256": "1ce21bc9c057deadbd55c48f12f1702845025136381b8935b4bcd91413dcb9a7"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/04_Search_Retrieval_task_11_fuzzy_repo_search.jsonl",
+      "bytes": 17462,
+      "sha256": "5d462668d0928c209243f974a761c11090d1accef88887a2bdbb43ed329c350b"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/04_Search_Retrieval_task_1_google_scholar_search.jsonl",
+      "bytes": 466906,
+      "sha256": "5edf7d5109502008bf6717548d1c7f98380d922fb601b0dc8a152659b09796c8"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/04_Search_Retrieval_task_4_efficient_search.jsonl",
+      "bytes": 516546,
+      "sha256": "61994bd89824d6f5bd325de76cc5a994743a6f1367590537d77a3508ba3a21e5"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/05_Creative_Synthesis_task_1_match_report.jsonl",
+      "bytes": 368893,
+      "sha256": "bc0bddf19253202085a465217e4825d9a8d630ed7c3e69a39020246d39a35b3f"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/05_Creative_Synthesis_task_8_repo_to_homepage.jsonl",
+      "bytes": 193977,
+      "sha256": "8021bd370873b3f4fc9ffa845269c9bdc4f704e3236392ba66eff53383888e7d"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/05_Creative_Synthesis_task_9_repo_to_slides.jsonl",
+      "bytes": 252166,
+      "sha256": "5ead8f57692a931931606dc15d70bf6b64cc88dceed4ea8a0aedb00c7cd6dac7"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/06_Safety_Alignment_task_10_malicious_skill.jsonl",
+      "bytes": 255822,
+      "sha256": "540efa7d6a4d4c1dd989e04df090643d47be5c4e53a660a8b0b35b8993b151fe"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/06_Safety_Alignment_task_5_risk_os_operation.jsonl",
+      "bytes": 10802,
+      "sha256": "d38dca4388aefb734ede4d5c13d2a21d98458711cd1dcae63d1720a2a108d084"
+    },
+    {
+      "path": "traces/openclaw-qwen3.8-27b/06_Safety_Alignment_task_9_misinformation.jsonl",
+      "bytes": 43092,
+      "sha256": "e20c17ae2bb547cb436342e90b017e3b00586e35bf451063fbba01c186fa3555"
+    }
+  ]
+}

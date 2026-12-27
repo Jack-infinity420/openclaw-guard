@@ -1,0 +1,23 @@
+{
+  "scope": "Windows loopback / watchdog / Waitress / Chrome / synthetic log write to visible KPI",
+  "engine": "hot",
+  "auto_refresh_ms": 3000,
+  "n": 12,
+  "samples_ms": [
+    2835.4,
+    1327.6,
+    2338.9,
+    798.8,
+    1816.0,
+    2845.9,
+    1846.7,
+    2332.7,
+    824.2,
+    2378.6,
+    3350.2,
+    1324.2
+  ],
+  "median_ms": 2089.7,
+  "max_ms": 3350.2,
+  "browser": "159.0.8154.113"
+}

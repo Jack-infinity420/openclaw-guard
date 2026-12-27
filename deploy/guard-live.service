@@ -1,0 +1,27 @@
+[Unit]
+Description=OpenClaw Guard read-only Session collector
+After=network.target
+
+# Adjust User= and the /srv/openclaw and /run/openclaw-guard paths to match the
+# account and directories that own the OpenClaw Session logs on your host.
+[Service]
+Type=simple
+User=guard
+WorkingDirectory=/opt/openclaw-guard
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONPATH=/opt/openclaw-guard/src
+EnvironmentFile=/etc/openclaw-guard/monitor.env
+ExecStart=/opt/openclaw-guard/.venv/bin/python -m openclaw_guard.monitor --root /srv/openclaw/agents/main/sessions --status /run/openclaw-guard/live.json --port $GUARD_GATEWAY_PORT --version $GUARD_GATEWAY_VERSION --native-names
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/run/openclaw-guard
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+UMask=0077
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

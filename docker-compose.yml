@@ -1,0 +1,60 @@
+x-guard-common: &guard-common
+  build: .
+  image: openclaw-guard:0.1.0
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+
+services:
+  guard-web:
+    <<: *guard-common
+    restart: unless-stopped
+    ports:
+      - "${GUARD_BIND:-127.0.0.1}:${GUARD_PORT:-8787}:8787"
+    environment:
+      OPENCLAW_GUARD_DB: /data/alerts.db
+      OPENCLAW_SESSIONS_DIR: /sessions
+    volumes:
+      - "${GUARD_DATA_DIR:-./data}:/data"
+      - "${OPENCLAW_SESSIONS_DIR:-./sessions}:/sessions:ro"
+
+  guard-hot:
+    <<: *guard-common
+    profiles: ["hot"]
+    restart: unless-stopped
+    healthcheck:
+      disable: true
+    depends_on:
+      guard-web:
+        condition: service_healthy
+    command:
+      - python
+      - -m
+      - openclaw_guard.hot
+      - --watch-dir
+      - /sessions
+      - --db
+      - /data/alerts.db
+      - --scan-existing
+    # 告警外发：挂载 ./notify.yaml:/config/notify.yaml:ro，
+    # 并在 command 末尾追加 --notify-config /config/notify.yaml。
+    volumes:
+      - "${OPENCLAW_SESSIONS_DIR:-./sessions}:/sessions:ro"
+      - "${GUARD_DATA_DIR:-./data}:/data"
+
+  guard-cold:
+    <<: *guard-common
+    profiles: ["cold"]
+    healthcheck:
+      disable: true
+    command:
+      - python
+      - -m
+      - openclaw_guard.cold
+      - --sessions-dir
+      - /sessions
+      - --baseline
+      - /data/baseline.json
+      - --db
+      - /data/alerts.db
+    volumes:
+      - "${OPENCLAW_SESSIONS_DIR:-./sessions}:/sessions:ro"
+      - "${GUARD_DATA_DIR:-./data}:/data"

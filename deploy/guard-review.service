@@ -1,0 +1,29 @@
+[Unit]
+Description=OpenClaw Guard invited review (loopback only)
+After=network.target guard-live.service
+
+# Adjust User= and the /srv/openclaw, /opt/openclaw-guard and /etc/openclaw-guard
+# paths to match your host. Keep the web service bound to loopback and put a
+# TLS-terminating reverse proxy (for example Caddy) in front of it.
+[Service]
+User=guard
+WorkingDirectory=/opt/openclaw-guard
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONPATH=/opt/openclaw-guard/src
+Environment=GUARD_LIVE_STATUS=/run/openclaw-guard/live.json
+EnvironmentFile=/etc/openclaw-guard/review.env
+ExecStart=/opt/openclaw-guard/.venv/bin/python -m openclaw_guard.web --db /var/lib/openclaw-guard/review.db --sessions-dir /var/lib/openclaw-guard/samples --host 127.0.0.1 --port 8787
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/openclaw-guard
+InaccessiblePaths=/srv/openclaw /etc/openclaw-guard -/home/guard/.ssh
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+UMask=0077
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

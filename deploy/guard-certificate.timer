@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the OpenClaw Guard certificate twice daily
+
+[Timer]
+OnCalendar=*-*-* 03,15:17:00
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,10 @@
+{
+  "tool_read_verified": true,
+  "local_model_requests": 2,
+  "cli_exit": 0,
+  "isolated_sessions": 1,
+  "provider": "local_deterministic_fixture",
+  "live_gateway_invoked": false,
+  "published_at": "2026-12-26T08:51:51.641481+00:00",
+  "visible_events": 3
+}

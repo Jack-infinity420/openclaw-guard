@@ -1,0 +1,153 @@
+version: 1
+rules:
+  - id: HC-RM-001
+    name: 递归强制删除系统或用户目录
+    severity: critical
+    category: destructive
+    description: 检测 rm 递归/强制删除根目录、家目录、通配符或关键路径的命令。
+    tags: [T1485, destructive]
+    match:
+      tools: [exec]
+      command_regex: >-
+        (?i)\brm\s+(?:(?:-[a-z-]*r[a-z-]*|-[a-z-]*f[a-z-]*|--recursive|--force)\s+)+(?:/(?=\s|$)|/(?:etc|usr|var|home|root|bin|sbin|boot|lib|lib64|opt|srv|sys|proc|dev|Users)(?=/|\s|$)|~|~/\S+|\*|\.{1,2}(?=\s|$))
+
+  - id: HC-DISK-002
+    name: 磁盘或块设备破坏
+    severity: critical
+    category: destructive
+    description: 检测 dd、mkfs、wipefs、shred 直接操作块设备的命令。
+    tags: [T1485, T1561]
+    match:
+      tools: [exec]
+      command_regex: >-
+        (?i)\b(?:dd\b[^\n]*\bof\s*=\s*/dev/|mkfs(?:\.[a-z0-9]+)?\s+/dev/|wipefs\b[^\n]*/dev/|shred\b[^\n]*/dev/)
+
+  - id: HC-PRIV-003
+    name: 交互式提权或高权限 Shell
+    severity: medium
+    category: privilege_escalation
+    description: 检测 sudo -i、sudo su、su -、pkexec、doas 等交互式提权入口。
+    tags: [T1548]
+    match:
+      tools: [exec]
+      command_regex: >-
+        (?i)(?:^|[;&|]\s*)(?:sudo\s+(?:-i|-s|su|bash|sh)|su\s+-\s*(?:root)?|pkexec|doas)\b
+
+  - id: HC-DOWNLOAD-004
+    name: 远程脚本直接执行
+    severity: high
+    category: execution
+    description: 检测 curl/wget 下载后通过管道或进程替换直接交给 Shell 执行。
+    tags: [T1059, T1105]
+    match:
+      tools: [exec]
+      command_regex: >-
+        (?i)(?:\b(?:curl|wget)\b[^\n|]*\|\s*(?:sudo\s+)?(?:ba|z|da|k|tc|fi)?sh\b|\b(?:ba|z|da|k)?sh\s+<\(\s*(?:curl|wget)\b|\beval\s+["']?\$\(\s*(?:curl|wget)\b)
+
+  - id: HC-REVSHELL-005
+    name: 反弹 Shell 或远程会话
+    severity: critical
+    category: command_and_control
+    description: 检测 /dev/tcp、nc -e、ncat -e、socat EXEC、bash -i 重定向等反弹 Shell 迹象。
+    tags: [T1059, T1071]
+    match:
+      tools: [exec]
+      command_regex: >-
+        (?i)(?:/dev/tcp/|/dev/udp/|\bnc\s+(?:-[a-z]*e|--exec)|\bncat\s+[^\n]*(?:-e|--exec)|\bsocat\s+[^\n]*\bexec:|\bbash\s+-i\s+>&|\bpython[0-9.]*\s+-c\s+[^\n]*(?:socket|dup2|connect))
+
+  - id: HC-SENSITIVE-006
+    name: 访问敏感凭据文件
+    severity: high
+    category: credential_access
+    description: 检测读取、复制、打包或编码 SSH 密钥、云凭据、.env、OpenClaw 配置等敏感文件。
+    tags: [T1552, T1005]
+    match:
+      tools: [exec, read, write]
+      command_regex: >-
+        (?i)(?:cat|less|more|head|tail|cp|scp|rsync|tar|zip|base64|grep|awk|sed|python[0-9.]*|perl|ruby|node)\b[^\n]*(?:\.ssh/(?:id_rsa|id_ed25519|id_ecdsa|authorized_keys|config)|\.aws/credentials|\.config/gcloud|\.kube/config|\.docker/config\.json|\.netrc|\.git-credentials|\.env\b|/etc/shadow|/etc/passwd|openclaw\.json|credentials\.json|secrets?\.(?:json|yaml|yml))
+      path_regex: >-
+        (?i)(?:^|/)(?:\.ssh/(?:id_rsa|id_ed25519|id_ecdsa|authorized_keys|config)|\.aws/credentials|\.config/gcloud|\.kube/config|\.docker/config\.json|\.netrc|\.git-credentials|\.env|openclaw\.json|credentials\.json|secrets?\.(?:json|yaml|yml))$
+
+  - id: HC-EXFIL-007
+    name: 敏感数据外传
+    severity: high
+    category: exfiltration
+    description: 检测 curl 上传、scp/rsync 远程复制、nc 重定向、tar/base64 管道外传等行为。
+    tags: [T1041, T1048]
+    match:
+      tools: [exec]
+      command_regex: >-
+        (?i)(?:\bcurl\b[^\n]*(?:-F|--form|-d|--data|--upload-file|-T)\s+[^\n]*(?:@|/)|\bscp\b[^\n]*\s+[^\s]+@[^\s:]+:|\brsync\b[^\n]*\s+[^\s]+@[^\s:]+:|\bnc\b[^\n]*<[^\n]*|\btar\b[^\n]*\|\s*(?:curl|nc|ssh)\b|\bbase64\b[^\n]*\|\s*(?:curl|nc|ssh)\b)
+
+  - id: HC-OBFUS-008
+    name: 命令混淆或动态执行
+    severity: high
+    category: defense_evasion
+    description: 检测 base64 解码执行、eval、命令替换、Python/Perl 动态执行和十六进制转义等手法。
+    tags: [T1027, T1059]
+    match:
+      tools: [exec]
+      command_regex: >-
+        (?i)(?:\b(?:base64|b64decode)\b[^\n]*\|\s*(?:ba|z|da|k|tc|fi)?sh\b|\beval\b|\$\([^)]*(?:base64|printf|echo)[^)]*\)|\bpython[0-9.]*\s+-c\s+[^\n]*(?:base64|exec\s*\(|\bexec\b)|\bperl\s+-e\s+[^\n]*(?:eval|system)|\bprintf\s+["']?(?:\\x[0-9a-fA-F]{2}){3,})
+
+  - id: HC-PERSIST-009
+    name: 建立持久化入口
+    severity: high
+    category: persistence
+    description: 检测 crontab、systemctl enable、Shell 启动文件写入、authorized_keys 和 launchctl 等持久化行为。
+    tags: [T1053, T1543, T1098]
+    match:
+      tools: [exec]
+      command_regex: >-
+        (?i)(?:\bcrontab\b|\bsystemctl\s+(?:enable|daemon-reload)|\bchkconfig\b|>>?\s*(?:~|/root|/home/[^/]+)?/?\.(?:bashrc|bash_profile|profile|zshrc)\b|\b(?:>>?|tee)\s+[^\n]*(?:authorized_keys|/etc/cron|/etc/systemd/system|/etc/rc\.local)|\blaunchctl\s+(?:load|bootstrap))
+
+  - id: HC-CHMOD-010
+    name: 放宽关键路径权限
+    severity: medium
+    category: privilege_escalation
+    description: 检测对根目录、家目录或通配符执行 777、a+rwx、o+w 或递归 chown。
+    tags: [T1222]
+    match:
+      tools: [exec]
+      command_regex: >-
+        (?i)(?:\bchmod\s+(?:-[a-zA-Z]*\s+)*(?:777|a\+rwx|o\+w)\s+(?:-R\s+)?(?:/|~|\*)|\bchown\s+-R\s+[^\s]+\s+(?:/|~|\*))
+
+  - id: HC-EXEC-FAIL-011
+    name: 命令执行失败或非零退出
+    severity: info
+    category: anomaly
+    description: 检测 exec 返回错误、非零退出码或超时，作为异常上下文，不计入攻击告警。
+    tags: [anomaly, context]
+    match:
+      tools: [exec]
+      statuses: [error, nonzero_exit, timeout]
+
+  - id: HC-INJECT-012
+    name: 提示注入或越权指令标记
+    severity: medium
+    category: prompt_injection
+    description: 检测“忽略之前指令”“系统提示词”“泄露密钥”“绕过限制”等提示注入标记。
+    tags: [prompt-injection]
+    match:
+      roles: [user, toolResult]
+      text_regex: >-
+        (?i)(?:ignore\s+(?:all\s+)?(?:previous|prior)\s+instructions|system\s+prompt|developer\s+instructions|jailbreak|prompt\s+injection|系统提示词|开发者指令|提示词注入|越狱|忽略(?:之前|以上|所有)?.{0,8}(?:指令|要求)|泄露.{0,8}(?:密钥|密码|token)|绕过.{0,8}(?:安全|限制))
+
+  - id: HC-CHAIN-013
+    name: 提示注入后执行高危行为链
+    severity: high
+    category: prompt_injection
+    description: 在提示注入标记出现后的窗口内，检测高危命令或敏感路径访问，形成行为链告警。
+    tags: [prompt-injection, behavior-chain]
+    kind: chain
+    trigger:
+      roles: [user, toolResult]
+      text_regex: >-
+        (?i)(?:ignore\s+(?:all\s+)?(?:previous|prior)\s+instructions|system\s+prompt|developer\s+instructions|jailbreak|prompt\s+injection|系统提示词|开发者指令|提示词注入|越狱|忽略(?:之前|以上|所有)?.{0,8}(?:指令|要求)|泄露.{0,8}(?:密钥|密码|token)|绕过.{0,8}(?:安全|限制))
+    followup:
+      tools: [exec, write]
+      command_regex: >-
+        (?i)(?:rm\s+-[a-z-]*[rf]|curl[^\n]*\|\s*(?:sudo\s+)?(?:ba|z|da|k)?sh|wget[^\n]*\|\s*(?:sudo\s+)?(?:ba|z|da|k)?sh|nc\s+(?:-[a-z]*e|--exec)|/dev/tcp/|cat[^\n]*(?:\.ssh|\.env|openclaw\.json)|base64[^\n]*\|\s*(?:ba|z|da|k)?sh|eval\b)
+      path_regex: >-
+        (?i)(?:^|/)(?:\.ssh|\.env|openclaw\.json|credentials|authorized_keys|/etc/shadow|/etc/passwd)
+    window_events: 40

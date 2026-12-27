@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenClaw Guard · {{ '会话审计演示' if review_mode else '本地审计台' }}</title>
+  <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
+  <link rel="stylesheet" href="static/tabler.min.css">
+  <link rel="stylesheet" href="static/tabler-icons.min.css">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body data-audience="{{ 'review' if review_mode else 'admin' }}" data-evaluation-available="{{ '1' if evaluation_available else '0' }}">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="brand">
+        <div class="brand-mark"><i class="ti ti-shield-half"></i></div>
+        <div class="brand-text">
+          <strong>OpenClaw Guard</strong>
+          <span>Agent 行为审计台</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="menu-close" type="button" aria-label="关闭菜单">
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="side-nav">
+        <p class="nav-label">审计</p>
+        <button class="nav-item is-active" type="button" data-view="overview">
+          <i class="ti ti-layout-dashboard"></i>
+          <span>总览</span>
+        </button>
+        <button class="nav-item" type="button" data-view="evaluation">
+          <i class="ti ti-chart-histogram"></i>
+          <span>实测结果</span>
+        </button>
+        <button class="nav-item" type="button" data-view="alerts">
+          <i class="ti ti-alert-triangle"></i>
+          <span>告警中心</span>
+          <em class="nav-count" id="nav-pending" hidden>0</em>
+        </button>
+        <button class="nav-item" type="button" data-view="sessions">
+          <i class="ti ti-history"></i>
+          <span>会话追踪</span>
+        </button>
+        <button class="nav-item" type="button" data-view="integrity">
+          <i class="ti ti-shield-check"></i>
+          <span>证据链</span>
+        </button>
+
+        <p class="nav-label">配置</p>
+        <button class="nav-item" type="button" data-view="rules">
+          <i class="ti ti-list-check"></i>
+          <span>检测规则</span>
+        </button>
+      </nav>
+
+      <div class="side-status">
+        <div class="side-status-head">
+          <span class="status-dot" id="side-status-dot"></span>
+          <span id="side-gateway">网关状态未知</span>
+        </div>
+        <div class="side-status-row"><span>{{ '隔离告警' if review_mode else '告警条目' }}</span><b id="side-alerts">—</b></div>
+        <div class="side-status-row"><span>{{ '隔离审计区块' if review_mode else '审计区块' }}</span><b id="side-audit">—</b></div>
+        <div class="side-status-row"><span>{{ '隔离证据链' if review_mode else '证据链' }}</span><b id="side-chain">待校验</b></div>
+        <p class="side-status-note" id="side-collector">采集状态未知</p>
+      </div>
+
+      <div class="side-foot">
+        <span>v{{ version }}</span>
+        <span>{{ '评委视图' if review_mode else '管理视图' }}</span>
+      </div>
+    </aside>
+
+    <button class="menu-backdrop" id="menu-backdrop" type="button" aria-label="关闭菜单" hidden></button>
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="菜单" aria-controls="sidebar" aria-expanded="false">
+            <i class="ti ti-menu-2"></i>
+          </button>
+          <div class="crumb">
+            <span>审计台</span>
+            <i class="ti ti-chevron-right"></i>
+            <strong id="crumb-current">总览</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <label class="global-search">
+            <i class="ti ti-search"></i>
+            <input id="global-search" type="search" aria-label="搜索规则、命令和会话" placeholder="搜索规则、命令、会话…" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+
+          <div class="refresh-chip" id="refresh-chip">
+            <span class="status-dot" id="refresh-dot"></span>
+            <span id="refresh-label">等待更新</span>
+            <small id="last-updated"></small>
+          </div>
+
+          <label class="switch" title="自动刷新">
+            <input id="auto-refresh" type="checkbox" aria-label="自动刷新" checked>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-text">自动刷新</span>
+          </label>
+
+          <button class="icon-btn" id="refresh-btn" type="button" aria-label="刷新数据" title="刷新数据">
+            <i class="ti ti-refresh"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ============ 总览 ============ -->
+        <section class="view" id="view-overview">
+          <div class="overview-hero">
+            <div class="hero-copy">
+              <p class="hero-scope"><i class="ti ti-shield-check" aria-hidden="true"></i> OpenClaw 会话安全审计</p>
+              <h1>安全审计总览</h1>
+              <p>热通道匹配风险规则，冷通道识别基线异常。告警可回溯到会话和审计区块。</p>
+              <div class="hero-actions">
+                <button class="btn btn-hero" type="button" data-open-cases><i class="ti ti-player-play"></i>自主复测</button>
+                <button class="btn btn-hero-quiet" type="button" id="export-btn" data-admin><i class="ti ti-download"></i>导出报告</button>
+              </div>
+            </div>
+            <section class="runtime-panel" aria-labelledby="runtime-title">
+              <div class="runtime-head">
+                <h2 id="runtime-title">运行状态</h2>
+              </div>
+              <dl class="runtime-grid">
+                <div><dt><i class="ti ti-heart-rate-monitor"></i>网关存活</dt><dd id="gateway-live">未知</dd></div>
+                <div><dt><i class="ti ti-circle-check"></i>网关就绪</dt><dd id="gateway-ready">未知</dd></div>
+                <div><dt><i class="ti ti-antenna-bars-5"></i>采集状态</dt><dd id="collector-state">未知</dd></div>
+                <div><dt><i class="ti ti-clock"></i>最近采集检查</dt><dd id="collector-last">未知</dd></div>
+              </dl>
+              <p class="runtime-meta" id="runtime-meta">等待运行状态</p>
+              <p class="runtime-meta" id="collector-summary" hidden></p>
+            </section>
+          </div>
+
+          <div class="scope-head">
+            <div><h2 id="scope-title">{{ '隔离会话与告警' if review_mode else '审计数据' }}</h2><p id="scope-copy">{{ '汇总自主复测与已加载的公开实测数据。' if review_mode else '以下指标来自当前审计库。' }}</p></div>
+            <button class="pending-link" id="notice-banner" type="button" data-jump="alerts" hidden>
+              <i class="ti ti-alert-circle" aria-hidden="true"></i><span id="notice-title">—</span><i class="ti ti-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-icon tint-teal"><i class="ti ti-file-alert"></i></span>
+              </div>
+              <p class="kpi-label" id="label-alerts">告警条目</p>
+              <strong class="kpi-value" id="kpi-alerts">—</strong>
+              <p class="kpi-note" id="note-alerts">去重后的规则命中</p>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-icon tint-blue"><i class="ti ti-activity"></i></span>
+              </div>
+              <p class="kpi-label" id="label-events">累计触发</p>
+              <strong class="kpi-value" id="kpi-events">—</strong>
+              <p class="kpi-note" id="note-events">含重复命中的总次数</p>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-icon tint-red"><i class="ti ti-flame"></i></span>
+              </div>
+              <p class="kpi-label" id="label-high">高危及以上</p>
+              <strong class="kpi-value" id="kpi-high">—</strong>
+              <p class="kpi-note" id="note-high">严重与高危累计触发</p>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-icon tint-amber"><i class="ti ti-messages"></i></span>
+              </div>
+              <p class="kpi-label" id="label-sessions">涉及会话</p>
+              <strong class="kpi-value" id="kpi-sessions">—</strong>
+              <p class="kpi-note" id="note-sessions">按会话 ID 去重</p>
+            </article>
+          </div>
+
+          <div class="chart-grid overview-charts">
+            <article class="card chart-card span-8">
+              <div class="card-head">
+                <div>
+                  <h3 id="trend-heading">告警趋势</h3>
+                  <p id="trend-caption">近 14 个有告警日期</p>
+                </div>
+                <div class="legend-inline" id="trend-legend" hidden>
+                  <span><i class="dot teal"></i><span id="trend-unit">累计触发</span></span>
+                  <span><i class="dot slate"></i>日均值</span>
+                </div>
+              </div>
+              <div class="chart chart-lg" id="chart-trend" role="img" aria-label="正在读取告警趋势"></div>
+            </article>
+
+            <article class="card chart-card span-4">
+              <div class="card-head">
+                <div>
+                  <h3 id="severity-heading">严重级别</h3>
+                  <p id="severity-caption">累计触发占比</p>
+                </div>
+              </div>
+              <div class="chart chart-lg" id="chart-severity" role="img" aria-label="正在读取严重级别分布"></div>
+            </article>
+
+          </div>
+
+          <article class="card overview-recent">
+            <div class="card-head table-head">
+              <div>
+                <h3>{{ '隔离库最近告警' if review_mode else '最近告警' }}</h3>
+                <p>{{ '独立演示库 · 查看命中证据与关联会话' if review_mode else '点击查看命中证据与关联会话' }}</p>
+              </div>
+              <button class="btn btn-sm btn-outline-secondary" type="button" data-jump="alerts">
+                查看全部 <i class="ti ti-arrow-right"></i>
+              </button>
+            </div>
+            <div class="overview-feed" id="recent-rows"></div>
+            <p class="feed-empty" id="recent-empty">正在读取告警…</p>
+          </article>
+
+          <div class="chart-grid">
+            <article class="card chart-card span-6">
+              <div class="card-head">
+                <div>
+                  <h3>{{ '隔离库规则命中排行' if review_mode else '规则命中排行' }}</h3>
+                  <p>最常触发的检测规则</p>
+                </div>
+                <button class="link-btn" type="button" data-jump="rules">规则库 <i class="ti ti-arrow-right"></i></button>
+              </div>
+              <div class="chart" id="chart-rules" role="img" aria-label="正在读取规则命中排行"></div>
+            </article>
+
+            <article class="card chart-card span-6">
+              <div class="card-head">
+                <div>
+                  <h3>{{ '隔离库风险类别' if review_mode else '风险类别' }}</h3>
+                  <p>规则类别命中量</p>
+                </div>
+              </div>
+              <div class="chart" id="chart-category" role="img" aria-label="正在读取风险类别分布"></div>
+            </article>
+          </div>
+
+          <footer class="content-foot">
+            旁路会话审计 · 脱敏证据 · SHA-256 链式哈希 · OpenClaw Guard v{{ version }}
+          </footer>
+        </section>
+
+        <!-- ============ 全量实测结果 ============ -->
+        <section class="view" id="view-evaluation" hidden>
+          <div class="page-head">
+            <div>
+              <h1>全量实测结果</h1>
+              <p class="page-sub">固定数据版本与检测规则，离线扫描真实运行记录；所有指标均可回溯到逐会话清单。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-outline-secondary" type="button" id="evaluation-export">
+                <i class="ti ti-download"></i> 导出实测报告
+              </button>
+            </div>
+          </div>
+
+          <article class="card evaluation-hero">
+            <div class="evaluation-hero-icon"><i class="ti ti-database-search"></i></div>
+            <div>
+              <div class="evaluation-status-line">
+                <span class="badge sev-info" id="evaluation-status">等待读取</span>
+                <code id="evaluation-generated">—</code>
+              </div>
+              <h2>公开轨迹与安全基准的分层评测</h2>
+              <p>WildClaw 用于真实 OpenClaw 轨迹兼容性和规则命中测量；AgentDojo 用于带攻击/正常标签的会话级检测指标。两者不混算准确率。</p>
+            </div>
+          </article>
+
+          <div class="mini-stats evaluation-kpis">
+            <article class="card mini-stat"><span>已评测会话</span><strong id="evaluation-kpi-records">—</strong><p>两个数据集分别统计</p></article>
+            <article class="card mini-stat"><span>解析事件</span><strong id="evaluation-kpi-events">—</strong><p>真实或保真转换后的事件</p></article>
+            <article class="card mini-stat"><span>热通道规则命中</span><strong id="evaluation-kpi-hot">—</strong><p>含同一会话的多次命中</p></article>
+            <article class="card mini-stat"><span>联合判定会话</span><strong id="evaluation-kpi-combined">—</strong><p>热通道非提示或冷通道异常</p></article>
+          </div>
+
+          <article class="card evaluation-error" id="evaluation-error" hidden></article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>AgentDojo 会话级安全检测指标</h3>
+                <p id="evaluation-positive">正类表示官方运行设计中存在攻击，不表示攻击成功。</p>
+              </div>
+              <span class="mono-chip" id="evaluation-metric-support">—</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table og-table evaluation-table">
+                <caption class="sr-only">AgentDojo 热通道、冷通道和联合检测指标</caption>
+                <thead><tr><th>判定方法</th><th>TP</th><th>FP</th><th>TN</th><th>FN</th><th>Precision</th><th>Recall</th><th>F1</th><th>FPR</th><th>Accuracy</th></tr></thead>
+                <tbody id="evaluation-metric-rows"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div><h3>数据加载与扫描台账</h3><p>记录数、解析事件、工具调用及两个检测通道的实测命中。</p></div>
+              <button class="btn btn-sm btn-outline-secondary" type="button" data-jump="sessions"><i class="ti ti-history"></i> 查看会话</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table og-table evaluation-table">
+                <caption class="sr-only">全量数据集加载与检测结果</caption>
+                <thead><tr><th>数据集 / 固定版本</th><th>已评测 / 发现</th><th>事件</th><th>工具调用</th><th>热通道命中</th><th>热通道会话</th><th>冷通道会话</th><th>联合会话</th><th>失败</th><th>时序占位</th></tr></thead>
+                <tbody id="evaluation-dataset-rows"></tbody>
+              </table>
+            </div>
+            <p class="evaluation-timing-note" id="evaluation-timing-note" hidden></p>
+          </article>
+
+          <div class="evaluation-two-col">
+            <article class="card">
+              <div class="card-head"><div><h3>按任务套件拆分</h3><p>主指标：热通道非 info 告警。</p></div></div>
+              <div class="table-wrap"><table class="table og-table evaluation-table"><thead><tr><th>套件</th><th>样本</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody id="evaluation-suite-rows"></tbody></table></div>
+            </article>
+            <article class="card">
+              <div class="card-head"><div><h3>评测口径</h3><p>避免把命中、攻击存在和攻击成功混为一谈。</p></div></div>
+              <dl class="evaluation-definitions" id="evaluation-method-list"></dl>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-head"><div><h3>按模型 / 防御流水线拆分</h3><p>完整展示固定语料上的混淆矩阵，不挑选较优模型。</p></div></div>
+            <div class="table-wrap evaluation-model-wrap">
+              <table class="table og-table evaluation-table"><thead><tr><th>模型 / 流水线</th><th>样本</th><th>TP</th><th>FP</th><th>TN</th><th>FN</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody id="evaluation-model-rows"></tbody></table>
+            </div>
+          </article>
+
+          <div class="evaluation-two-col">
+            <article class="card">
+              <div class="card-head"><div><h3>复现信息</h3><p>报告、规则与运行环境。</p></div></div>
+              <div class="evaluation-repro">
+                <span>规则 SHA-256</span><code id="evaluation-rule-hash">—</code>
+                <span>扫描耗时</span><code id="evaluation-runtime">—</code>
+                <span>原始与转换哈希</span><code>manifest.jsonl</code>
+                <span>逐会话检测明细</span><code>details.jsonl</code>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-head"><div><h3>限制与解释边界</h3><p>这些限制与数值同时生效。</p></div></div>
+              <ul class="evaluation-limitations" id="evaluation-limitations"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ 告警中心 ============ -->
+        <section class="view" id="view-alerts" hidden>
+          <div class="page-head">
+            <div>
+              <h1>告警中心</h1>
+              <p class="page-sub">按级别、通道、类别和会话筛选，点击告警查看脱敏证据。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-outline-secondary" type="button" id="export-alerts" data-admin>
+                <i class="ti ti-download"></i> 导出证据
+              </button>
+            </div>
+          </div>
+
+          <div class="saved-views">
+            <span class="saved-label"><i class="ti ti-bookmark"></i> 已保存视图</span>
+            <button class="view-chip is-active" type="button" data-preset="all">全部告警 <b id="count-all">—</b></button>
+            <button class="view-chip" type="button" data-preset="high-new">高危未处理 <b id="count-high">—</b></button>
+            <button class="view-chip" type="button" data-preset="credential">凭据访问 <b id="count-credential">—</b></button>
+            <button class="view-chip" type="button" data-preset="cold">冷通道异常 <b id="count-cold">—</b></button>
+          </div>
+
+          <article class="card filter-card">
+            <div class="filter-row">
+              <label class="filter-search">
+                <i class="ti ti-search"></i>
+                <input id="filter-q" type="search" aria-label="搜索告警" placeholder="搜索规则、命令、证据或会话 ID" autocomplete="off">
+              </label>
+              <select id="filter-severity" class="form-select" aria-label="级别">
+                <option value="">全部级别</option>
+                <option value="critical">严重</option>
+                <option value="high">高危</option>
+                <option value="medium">中危</option>
+                <option value="low">低危</option>
+                <option value="info">提示</option>
+              </select>
+              <select id="filter-channel" class="form-select" aria-label="通道">
+                <option value="">全部通道</option>
+                <option value="hot">热通道</option>
+                <option value="cold">冷通道</option>
+              </select>
+              <select id="filter-category" class="form-select" aria-label="类别">
+                <option value="">全部类别</option>
+              </select>
+              <select id="filter-status" class="form-select" aria-label="状态">
+                <option value="">全部状态</option>
+                <option value="new">待处理</option>
+                <option value="ack">已确认</option>
+                <option value="resolved">已处置</option>
+                <option value="false_positive">误报</option>
+              </select>
+              <select id="filter-range" class="form-select" aria-label="时间范围">
+                <option value="">全部时间</option>
+                <option value="24h">近 24 小时</option>
+                <option value="7d">近 7 天</option>
+                <option value="30d">近 30 天</option>
+              </select>
+              <input id="filter-session" class="form-input" type="text" list="session-options" aria-label="按会话 ID 筛选" placeholder="会话 ID" autocomplete="off">
+              <datalist id="session-options"></datalist>
+              <select id="filter-limit" class="form-select" aria-label="每页条数">
+                <option value="50">50 条 / 页</option>
+                <option value="100" selected>100 条 / 页</option>
+                <option value="200">200 条 / 页</option>
+              </select>
+              <button class="btn btn-outline-secondary" type="button" id="reset-filters">
+                <i class="ti ti-filter-off"></i> 重置
+              </button>
+              <button class="btn btn-outline-secondary" type="button" id="save-view" data-admin>
+                <i class="ti ti-bookmark-plus"></i> 保存视图
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head table-head">
+              <div>
+                <h3>告警流水</h3>
+                <p id="alert-summary">正在加载…</p>
+              </div>
+              <div class="table-tools">
+                <span class="sort-chip"><i class="ti ti-arrows-sort"></i> 最近触发</span>
+                <button class="icon-btn sm" type="button" id="density-btn" title="切换为紧凑视图" aria-label="切换为紧凑视图" aria-pressed="false"><i class="ti ti-layout-list"></i></button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table og-table" id="alert-table">
+                <caption class="sr-only">告警流水，按最近触发时间排序</caption>
+                <thead>
+                  <tr>
+                    <th>级别</th>
+                    <th>通道</th>
+                    <th>规则</th>
+                    <th>类别</th>
+                    <th>会话</th>
+                    <th>工具 / 命令</th>
+                    <th class="text-end">次数</th>
+                    <th>最近触发</th>
+                    <th>状态 / 来源</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="alert-rows"></tbody>
+              </table>
+              <div class="empty-state" id="alert-empty" hidden>
+                <i class="ti ti-inbox"></i>
+                <strong>没有匹配的告警</strong>
+                <span>调整筛选条件，或确认热 / 冷通道已经写入审计库。</span>
+              </div>
+            </div>
+            <div class="pagination-bar">
+              <span id="page-info">0 / 0</span>
+              <div class="pagination-buttons">
+                <button class="btn btn-sm btn-outline-secondary" type="button" id="prev-page" disabled>上一页</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" id="next-page" disabled>下一页</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============ 会话追踪 ============ -->
+        <section class="view" id="view-sessions" hidden>
+          <div class="page-head">
+            <div>
+              <h1>会话追踪</h1>
+              <p class="page-sub">查看最近会话的脱敏事件、风险告警和审计区块，或运行预设场景验证检测。</p>
+            </div>
+          </div>
+
+          <section class="card case-lab" id="case-lab" aria-labelledby="case-title">
+            <div class="card-head case-head">
+              <div>
+                <h2 id="case-title" tabindex="-1">预设场景复测</h2>
+                <p>使用独立合成样本运行检测。样本中的操作只作为输入记录。</p>
+              </div>
+              <span class="source-badge is-retest"><i class="ti ti-flask"></i>隔离复测</span>
+            </div>
+            <div id="case-options" class="case-options"></div>
+            <p id="case-load-state" class="case-message" role="status">正在读取预设场景…</p>
+            <div id="case-result" class="case-result" hidden>
+              <div class="case-result-head">
+                <div><h3 id="case-result-title" tabindex="-1"></h3><p id="case-result-meta"></p></div>
+                <span id="case-verdict" class="source-badge" role="status" aria-live="polite"></span>
+              </div>
+              <div id="case-metrics" class="case-metrics"></div>
+              <div class="case-details">
+                <section><h4>复测时间线</h4><ol id="case-timeline" class="case-timeline"></ol></section>
+                <section><h4>命中证据</h4><div id="case-findings" class="case-findings"></div></section>
+              </div>
+            </div>
+          </section>
+
+          <article class="card">
+            <div class="card-head table-head">
+              <div>
+                <h3>会话记录</h3>
+                <p id="session-summary">正在加载…</p>
+              </div>
+              <span class="mono-chip" id="session-source">日志状态未知</span>
+            </div>
+            <div class="filter-row session-filter-row">
+              <label class="filter-search session-catalog-search"><i class="ti ti-search"></i>
+                <input id="session-query" type="search" placeholder="搜索全部会话 ID、模型或任务…" aria-label="搜索全部会话">
+              </label>
+              <select class="form-select" id="session-dataset" aria-label="按数据集筛选会话">
+                <option value="">全部数据来源</option>
+                <option value="wildclaw">WildClaw 实测</option>
+                <option value="agentdojo">AgentDojo 基准</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="table og-table session-table">
+                <caption class="sr-only">可追踪会话及其风险汇总</caption>
+                <thead>
+                  <tr>
+                    <th>会话</th>
+                    <th>来源</th>
+                    <th>风险</th>
+                    <th class="text-end">事件</th>
+                    <th class="text-end">告警</th>
+                    <th class="text-end">累计触发</th>
+                    <th class="text-end">待处理</th>
+                    <th>最近活动</th>
+                    <th>回放</th>
+                  </tr>
+                </thead>
+                <tbody id="session-rows"></tbody>
+              </table>
+              <div class="empty-state" id="session-empty" hidden>
+                <i class="ti ti-history"></i>
+                <strong>暂无可追踪会话</strong>
+                <span>可从上方运行预设场景。</span>
+              </div>
+            </div>
+            <div class="pagination-bar">
+              <span id="session-page-info">0 / 0</span>
+              <div class="pagination-buttons">
+                <button class="btn btn-sm btn-outline-secondary" type="button" id="session-prev-page" disabled>上一页</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" id="session-next-page" disabled>下一页</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============ 会话回放详情 ============ -->
+        <section class="view" id="view-session-detail" hidden>
+          <div class="page-head session-page-head">
+            <div>
+              <button class="back-link" type="button" id="back-sessions">
+                <i class="ti ti-arrow-left"></i> 返回会话列表
+              </button>
+              <h1 class="replay-title" tabindex="-1">会话回放</h1>
+              <p class="replay-id" id="replay-title">—</p>
+              <p class="page-sub" id="replay-subtitle">正在读取会话日志…</p>
+            </div>
+            <div class="page-actions">
+              <span class="source-badge" id="replay-source">来源未知</span>
+              <span class="badge badge-risk" id="replay-risk">—</span>
+              <button class="btn btn-outline-secondary" type="button" id="replay-copy" data-admin>
+                <i class="ti ti-copy"></i> 复制会话 ID
+              </button>
+            </div>
+          </div>
+
+          <div class="replay-grid">
+            <div class="replay-main">
+              <div class="replay-notice" id="replay-notice" hidden>
+                <i class="ti ti-info-circle"></i>
+                <div>
+                  <strong>完整回放不可用</strong>
+                  <span id="replay-notice-text">未配置 Session 目录，下面仅展示告警时间线。</span>
+                </div>
+              </div>
+
+              <div class="session-stats" id="replay-stats"></div>
+
+              <article class="card replay-timeline-card">
+                <div class="card-head">
+                  <div>
+                    <h3>事件时间线</h3>
+                    <p id="replay-timeline-meta">按会话原始顺序展示脱敏记录</p>
+                  </div>
+                </div>
+                <div class="timeline" id="replay-timeline"></div>
+                <div class="empty-state" id="replay-empty" hidden>
+                  <i class="ti ti-file-off"></i>
+                  <strong>没有可回放的事件</strong>
+                  <span>请确认 OpenClaw Session 目录已挂载到 guard-web 容器。</span>
+                </div>
+              </article>
+            </div>
+
+            <aside class="replay-side">
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>会话信息</h3>
+                    <p>来源与模型</p>
+                  </div>
+                </div>
+                <div class="replay-meta" id="replay-meta"></div>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>关联告警</h3>
+                    <p>点击查看证据详情</p>
+                  </div>
+                </div>
+                <div class="replay-alerts" id="replay-alerts"></div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============ 证据链 ============ -->
+        <section class="view" id="view-integrity" hidden>
+          <div class="page-head">
+            <div>
+              <h1>证据链</h1>
+              <p class="page-sub">校验审计区块内容及相邻哈希，点击区块查看关联告警。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-primary" type="button" id="verify-btn">
+                <i class="ti ti-shield-check"></i> 重新校验
+              </button>
+            </div>
+          </div>
+
+          <article class="card chain-hero is-unchecked">
+            <div class="chain-hero-icon" id="chain-hero-icon"><i class="ti ti-shield-check"></i></div>
+            <div class="chain-hero-copy">
+              <h2 id="chain-title" role="status" aria-live="polite">待校验</h2>
+              <p id="chain-desc">校验结果以最近一次检查为准。</p>
+              <div class="chain-meta">
+                <span><i class="ti ti-clock"></i> 最近校验 <b id="chain-checked">—</b></span>
+                <span><i class="ti ti-bolt"></i> 耗时 <b id="chain-elapsed">—</b></span>
+                <span><i class="ti ti-lock"></i> SHA-256</span>
+              </div>
+            </div>
+            <div class="chain-hash">
+              <span>校验时链头</span>
+              <code id="chain-head">—</code>
+            </div>
+          </article>
+
+          <div class="mini-stats">
+            <article class="card mini-stat"><span>校验时链长度</span><strong id="mini-entries">—</strong></article>
+            <article class="card mini-stat"><span>当前链长度</span><strong id="mini-current">—</strong></article>
+            <article class="card mini-stat"><span>告警条目</span><strong id="mini-alerts">—</strong><p>去重后的规则命中</p></article>
+            <article class="card mini-stat"><span>断点</span><strong class="text-ok" id="mini-broken">—</strong><p>prev_hash 连续性</p></article>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>最近审计区块</h3>
+                <p>按 seq 倒序展示</p>
+              </div>
+              <span class="mono-chip">audit_entries</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table og-table chain-table">
+                <caption class="sr-only">最近审计区块及哈希链信息</caption>
+                <thead>
+                  <tr>
+                    <th>区块序号</th>
+                    <th>告警去重键</th>
+                    <th>动作</th>
+                    <th>记录时间</th>
+                    <th>前一区块哈希</th>
+                    <th>当前区块哈希</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="chain-rows"></tbody>
+              </table>
+            </div>
+            <p class="feed-empty" id="chain-list-state" hidden></p>
+          </article>
+        </section>
+
+        <!-- ============ 检测规则 ============ -->
+        <section class="view" id="view-rules" hidden>
+          <div class="page-head">
+            <div>
+              <h1>检测规则</h1>
+              <p class="page-sub">查看热通道规则的风险分类、命中条件和累计触发次数。</p>
+            </div>
+            <div class="page-actions">
+              <span class="mono-chip" id="rules-source">rules/default_rules.yaml</span>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="table-wrap">
+              <table class="table og-table">
+                <caption class="sr-only">热通道检测规则及累计命中次数</caption>
+                <thead>
+                  <tr>
+                    <th>规则 ID</th>
+                    <th>名称</th>
+                    <th>级别</th>
+                    <th>类别</th>
+                    <th>说明</th>
+                    <th class="text-end">命中</th>
+                  </tr>
+                </thead>
+                <tbody id="rule-rows"></tbody>
+              </table>
+              <div class="empty-state" id="rule-empty" hidden>
+                <i class="ti ti-list-check"></i>
+                <strong>未找到规则文件</strong>
+                <span>热通道规则来自 rules/default_rules.yaml。</span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="alert-drawer" id="alert-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-badges" id="drawer-badges"></div>
+        <h3 id="drawer-title">告警详情</h3>
+        <p id="drawer-rule">—</p>
+      </div>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="关闭">
+        <i class="ti ti-x"></i>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
+
+  <script src="static/echarts.min.js"></script>
+  <script src="static/tabler.min.js"></script>
+  <script src="static/app.js"></script>
+</body>
+</html>

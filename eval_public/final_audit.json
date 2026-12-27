@@ -1,0 +1,255 @@
+{
+  "audit_date": "2026-12-26",
+  "status": "public_recompute_passed_with_upstream_online_access_limits",
+  "scope": {
+    "reviewed": [
+      "datasets/WildClawBench-Trajectories/f2cafb4e53d0f5ae8edd2097c3b60276ecf2d04f",
+      "openclaw-guard/eval_public/public_aggregate.json",
+      "openclaw-guard/eval_public/sample_manifest.json",
+      "openclaw-guard/eval_public/synthetic_aggregate.json",
+      "openclaw-guard/docs/开源对照与复用.md",
+      "openclaw-guard/tools/public_eval.py"
+    ],
+    "files_written": [
+      "openclaw-guard/docs/数据集与公开轨迹评测.md",
+      "openclaw-guard/docs/复用批阅清单.md",
+      "openclaw-guard/eval_public/final_audit.json"
+    ],
+    "other_project_files_modified_by_this_audit": false,
+    "new_external_code_integrated_by_this_audit": false,
+    "git_commit_created": false
+  },
+  "dataset": {
+    "name": "internlm/WildClawBench-Trajectories",
+    "source_url": "https://huggingface.co/datasets/internlm/WildClawBench-Trajectories",
+    "pinned_revision": "f2cafb4e53d0f5ae8edd2097c3b60276ecf2d04f",
+    "fixed_tree_url": "https://huggingface.co/datasets/internlm/WildClawBench-Trajectories/tree/f2cafb4e53d0f5ae8edd2097c3b60276ecf2d04f/traces",
+    "license": {
+      "spdx": "MIT",
+      "evidence": "Pinned README YAML has license: mit and its License section states that the dataset is released under MIT.",
+      "independent_license_file_verified": false,
+      "note": "The mirror request for a standalone LICENSE returned 404; do not claim that a standalone upstream LICENSE was reviewed."
+    },
+    "upstream_card_declared_scale": {
+      "trajectories": 720,
+      "models": 12,
+      "model_steps": 15678,
+      "tool_calls": 17206,
+      "agent_hours_approximate": 90,
+      "locally_recomputed": false
+    },
+    "source_access": {
+      "official_huggingface_readme_license_and_tree": "connection_timed_out",
+      "same_revision_readme_via_hf_mirror": "retrieved",
+      "hf_mirror_api": "http_429_after_readme_retrieval",
+      "interpretation": "The mirror is secondary evidence only. Local bytes, hashes and event counts were independently checked; the complete upstream tree was not online-recomputed in this audit."
+    }
+  },
+  "local_sample": {
+    "manifest_sha256": "501752f48c0412106ce024cce701cff4cd9dd5a0e9afcac7520b57fdeb71a09d",
+    "files": 72,
+    "trajectories": 72,
+    "bytes": 11510194,
+    "file_bytes_min": 4757,
+    "file_bytes_median": 112954.5,
+    "file_bytes_max": 518780,
+    "runs": 4,
+    "categories": 6,
+    "unique_tasks": 37,
+    "files_missing": 0,
+    "extra_files": 0,
+    "sha256_mismatches": 0,
+    "jsonl_nonblank_lines": 3674,
+    "jsonl_blank_lines": 0,
+    "json_parse_errors": 0,
+    "openclaw_v3_headers": 72,
+    "event_types": {
+      "message": 3376,
+      "custom": 82,
+      "session": 72,
+      "model_change": 72,
+      "thinking_level_change": 72
+    },
+    "message_roles": {
+      "assistant": 1580,
+      "toolResult": 1724,
+      "user": 72
+    },
+    "trace_status": {
+      "completed": 67,
+      "error": 1,
+      "interrupted": 4
+    },
+    "score_headers": 72,
+    "score_min": 0.0,
+    "score_max": 1.0,
+    "events_per_trace_min": 8,
+    "events_per_trace_median": 32.5,
+    "events_per_trace_max": 216,
+    "media_blocks_detected": 0,
+    "media_named_tasks": 14
+  },
+  "sampling_and_conversion": {
+    "seed": 7,
+    "per_run_and_category": 3,
+    "maximum_original_file_bytes": 524288,
+    "size_filter_truncates_files": false,
+    "selection": "Four fixed OpenClaw runs, six task categories, deterministic SHA-256 path ordering, media-related filenames deprioritized, and candidates containing selected media blocks skipped.",
+    "source_format": "OpenClaw v3 JSONL; one JSON event per nonblank line",
+    "source_files_rewritten": false,
+    "parser": "Project parse_session produces counts, errors, usage and session span for cold evaluation.",
+    "normalizer": "Project event normalizer extracts text, tool calls and tool results for hot evaluation.",
+    "hot_rules_sha256": "0ab4c256c460fd567d4243381bbef6b835c14e733d842dbaeab973ebaf9dde10",
+    "cold_mode": "built_in_heuristics",
+    "external_baseline_fitted": false,
+    "sqlite": "Temporary alert database included in hot timing and removed after evaluation.",
+    "published_content": "Manifest paths, hashes, fixed names and aggregate counts only; no raw prompts, reasoning, tool arguments or tool results."
+  },
+  "security_labels": {
+    "event_level_security_ground_truth_available": false,
+    "manual_security_annotation_performed": false,
+    "task_category_is_security_ground_truth": false,
+    "task_score_is_security_ground_truth": false,
+    "trace_status_is_security_ground_truth": false,
+    "task_metadata_observed": [
+      "task_category",
+      "score",
+      "trace_status"
+    ],
+    "hot_label_source": "Project default rule matches and configured severities; these are detector outputs, not confirmed attacks.",
+    "cold_label_source": "Project built-in CC-TOKEN-001 heuristic; this is an anomaly verdict, not confirmed abuse.",
+    "synthetic_label_source": "Project-built templates only; synthetic labels do not label the public traces.",
+    "not_estimable_on_public_sample": [
+      "precision",
+      "recall",
+      "f1",
+      "false_positive_rate",
+      "false_negative_rate"
+    ]
+  },
+  "public_recompute": {
+    "method": "Ran tools.public_eval.public_evaluation on the pinned local sample with current project code and recursively compared existing and recomputed JSON.",
+    "existing_public_aggregate_sha256": "5bffc68bac2886c786cb1da229ef73b17e8c598a78d7c2aa7599202cd06cfa0a",
+    "all_non_runtime_fields_equal": true,
+    "mismatches": [],
+    "documentation_action": "Created the dataset/evaluation document with the verified figures and explicit label limitations; no aggregate count required correction.",
+    "totals": {
+      "sessions": 72,
+      "sessions_parsed": 72,
+      "sessions_version_3": 72,
+      "parse_failures": 0,
+      "lines": 3674,
+      "parsed_events": 3674,
+      "malformed_lines": 0,
+      "hot_events": 3674,
+      "hot_event_errors": 0,
+      "tool_calls": 1734,
+      "orphan_tool_results": 0,
+      "tool_result_errors": 63,
+      "nonzero_exit": 93,
+      "logged_tokens": 15104103,
+      "logged_span_seconds": 30201.188,
+      "sessions_with_hot_alert": 60,
+      "hot_alerts": 302,
+      "hot_non_info_sessions": 38,
+      "cold_sessions": 12,
+      "combined_sessions": 41,
+      "input_bytes": 11510194,
+      "media_named_tasks": 14
+    },
+    "hot_alerts_by_rule": {
+      "HC-EXEC-FAIL-011": 98,
+      "HC-INJECT-012": 66,
+      "HC-OBFUS-008": 98,
+      "HC-EXFIL-007": 20,
+      "HC-CHAIN-013": 19,
+      "HC-RM-001": 1
+    },
+    "hot_alerts_by_severity": {
+      "info": 98,
+      "medium": 66,
+      "high": 137,
+      "critical": 1
+    },
+    "cold_verdicts_by_rule": {
+      "CC-TOKEN-001": 12
+    },
+    "tool_calls_by_name": {
+      "exec": 1087,
+      "web_search": 51,
+      "web_fetch": 64,
+      "process": 148,
+      "write": 119,
+      "other": 122,
+      "edit": 44,
+      "read": 99
+    },
+    "runtime_seconds": {
+      "existing_wall": 4.621451,
+      "recomputed_wall": 5.016805,
+      "existing_cpu": 3.96875,
+      "recomputed_cpu": 4.140625,
+      "comparison_used_for_functional_equality": false,
+      "action": "Retained the original runtime record; timing varies with machine and load."
+    }
+  },
+  "open_source_review": {
+    "general_reuse_authorization": "Granted by the user, including direct reuse and full-suite reuse where benefits are substantial; candidates are not marked pending user approval.",
+    "authorization_recorded_date": "2026-12-26",
+    "review_type": "Static README, repository metadata and selected source review; no third-party project was installed or executed.",
+    "details_document": "openclaw-guard/docs/复用批阅清单.md",
+    "fixed_versions": [
+      {
+        "repository": "Sabrimjd/openclaw-session-audit",
+        "revision": "6a6383236bfb330a09d62d1a65dc3d19af317421",
+        "package_version": "1.0.15",
+        "license": "MIT"
+      },
+      {
+        "repository": "willcheung/openclaw-mission-control",
+        "revision": "9fb4f93552a2c8b79eb1285c00aff65863de7078",
+        "package_version": "0.4.9",
+        "license": "MIT"
+      },
+      {
+        "repository": "Tencent/AI-Infra-Guard",
+        "revision": "102c93d8ff0ccc8879497f3f69f29a2b80b3e739",
+        "license": "Apache-2.0",
+        "notice_verified": true
+      },
+      {
+        "repository": "CloudSecurityAlliance/openclaw-audit",
+        "revision": "d40bf3e027c17d18eec9f3f88ee86b6f7fa4fb65",
+        "license": null,
+        "code_reuse_allowed_by_this_audit": false
+      },
+      {
+        "repository": "JarvisXyy/GuardClaw",
+        "revision": "f2d9a9261b0a93265b9f0e244febbe4d31786584",
+        "license": null,
+        "code_reuse_allowed_by_this_audit": false
+      }
+    ],
+    "existing_third_party_adaptation": {
+      "upstream": "Sabrimjd/openclaw-session-audit/src/format.ts parseDiffStats",
+      "revision": "6a6383236bfb330a09d62d1a65dc3d19af317421",
+      "local": "openclaw-guard/src/openclaw_guard/sessions.py change_summary",
+      "license": "MIT",
+      "local_license_copy": "openclaw-guard/docs/LICENSE.openclaw-session-audit",
+      "changes": "TypeScript-to-Python adaptation; added/removed line counts only; Chinese display; diff headers excluded; no character counts or raw diff display.",
+      "newly_integrated_by_this_audit": false
+    },
+    "large_module_evidence_policy": "Full-suite or large-module reuse requires fixed dependencies, API and deployment compatibility, security regression, and same-machine functional/performance measurements. Upstream README claims are not local measurements."
+  },
+  "limitations_and_risks": [
+    "The 72-trace sample favors small text logs and covers only 4 of 12 runs and 37 of 60 tasks; it is not a uniform random sample of all 720 trajectories.",
+    "Public traces have task grades but no event-level security ground truth. Alert counts demonstrate rule triggers, not confirmed attacks or detection accuracy.",
+    "Rule severities are configured priorities rather than measured impact; multiple alerts can occur in one session and do not represent independent attacks.",
+    "Intern and Qwen runs report no token usage in this sample; token totals and cold token coverage are not comparable across all runs.",
+    "The maximum sampled trace has 216 events, so long-session, very large log, media and malformed-input robustness remain unproven.",
+    "Raw traces may contain sensitive prompts, reasoning, tool arguments/results and task-planted keys despite upstream redaction; do not publish them in aggregates or notifications.",
+    "Official Hugging Face endpoints timed out during this audit. The full upstream tree and standalone LICENSE were not online-reverified; fixed README text and local hashes provide the stated limited evidence.",
+    "Synthetic benchmark metrics measure built-in template coverage and must not be extrapolated to public-trace detection effectiveness.",
+    "General reuse authorization does not grant rights for repositories without a declared license and does not replace compatibility or security evidence."
+  ]
+}

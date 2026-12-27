@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+tests
+sessions
+data
+*.db
+*.db-wal
+*.db-shm
+notify.yaml

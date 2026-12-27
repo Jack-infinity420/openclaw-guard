@@ -1,0 +1,35 @@
+# Invited review site blocks. Merge with the host Caddyfile; unrelated sites are intentionally omitted.
+# Set GUARD_REVIEW_HOST to the public IP address (or hostname) of the review
+# endpoint before loading this file, for example:
+#   GUARD_REVIEW_HOST=203.0.113.10 caddy run --config review.Caddyfile
+{
+	default_sni {$GUARD_REVIEW_HOST}
+}
+
+http://{$GUARD_REVIEW_HOST} {
+	handle /.well-known/acme-challenge/* {
+		root * /var/lib/caddy/guard-tls/http
+		file_server
+	}
+	handle {
+		redir https://{$GUARD_REVIEW_HOST}:8443{uri} 308
+	}
+}
+
+# Keep the former HTTPS entry as a redirect so existing links remain usable.
+https://{$GUARD_REVIEW_HOST} {
+	header Strict-Transport-Security "max-age=86400"
+	tls /var/lib/caddy/guard-tls/fullchain.pem /var/lib/caddy/guard-tls/privkey.pem
+	redir https://{$GUARD_REVIEW_HOST}:8443{uri} 308
+}
+
+https://{$GUARD_REVIEW_HOST}:8443 {
+	header Strict-Transport-Security "max-age=86400"
+	tls /var/lib/caddy/guard-tls/fullchain.pem /var/lib/caddy/guard-tls/privkey.pem
+	encode gzip
+	header X-Robots-Tag "noindex, nofollow"
+	request_body {
+		max_size 64KB
+	}
+	reverse_proxy 127.0.0.1:8787
+}
